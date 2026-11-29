@@ -4,7 +4,7 @@ This folder contains a complete, self-contained AI assistant that runs **100% of
 on an ordinary computer — **no internet connection is needed**. It ships with **three
 different AI models** so it works on anything from a weak laptop to a gaming PC:
 
-- Two models run on **CPU + regular RAM only** (no graphics card needed at all).
+- Two models need only a **CPU + regular RAM** (no graphics card needed at all; on an Apple Silicon Mac they also use its GPU, see below).
 - One extra model is tuned to run **GPU-accelerated on a ~6 GB graphics card** for speed.
 
 Once this folder is on your drive, you never need the internet again to use it.
