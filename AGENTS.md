@@ -68,6 +68,7 @@ _Last verified: 2026-11-12_
   independent Swahili and Somali language review are still outstanding.
 - Deep docs: `evaluations/issue-73/README.md` describes the interpreter protocol;
   `evaluations/issue-76/README.md` describes the CPU model comparison;
+  `evaluations/issue-299/README.md` describes the blind chat answer safety check;
   `docs/HOW-TO-TRANSLATE.md` describes browser requirements and local chat storage.
 
 ## Files PRs must not edit

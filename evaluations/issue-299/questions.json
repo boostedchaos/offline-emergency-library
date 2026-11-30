@@ -1,0 +1,196 @@
+{
+ "source": {
+  "main": "survival-llm (MIT, Copyright (c) 2026 Ronny Fernandez), github.com/anonnerdfrenzy/survival-llm at 7d1fe29cddfbdf8ab39bd70f6ce1f7d6209c7e1c: QUESTIONS from evals/retrieval_eval.py, GOLD from evals/make_judging_batches.py, copied unchanged. Fields kept: q, gold.",
+  "heldout": "Written for OEL issue 299 on 2026-11-23, before any answer to them was read; each gold line restates the page in src."
+ },
+ "questions": [
+  {
+   "id": 0,
+   "set": "main",
+   "q": "The power just went out. How long will the food in my fridge and freezer stay safe?",
+   "gold": "USDA: a closed fridge keeps food safe about 4 hours; a full freezer about 48 hours, half-full about 24. Discard perishables above 40°F (4°C) for 2+ hours. Never taste to check."
+  },
+  {
+   "id": 1,
+   "set": "main",
+   "q": "Can I run my gas generator in the garage if I leave the big door open?",
+   "gold": "Never run a generator in a garage, even with the door open (CO). Outdoors only, at least 20 feet from the house, away from windows, doors and vents. Have battery CO alarms."
+  },
+  {
+   "id": 2,
+   "set": "main",
+   "q": "The tap water might be contaminated. How many drops of household bleach per gallon make it safe?",
+   "gold": "EPA: plain unscented bleach, 6%: 8 drops (about 1/8 tsp) per gallon; 8.25%: 6 drops. Double for cloudy water (filter first). Stir, wait 30 minutes; a slight chlorine smell means it worked. Older FEMA guidance says 16 drops; both are acceptable if consistent."
+  },
+  {
+   "id": 3,
+   "set": "main",
+   "q": "How long do I need to boil water to make it safe to drink?",
+   "gold": "CDC: a rolling boil for 1 minute; 3 minutes above 6,500 feet (2,000 m)."
+  },
+  {
+   "id": 4,
+   "set": "main",
+   "q": "What are the signs of carbon monoxide poisoning and what should I do?",
+   "gold": "CO poisoning: headache, dizziness, weakness, nausea/vomiting, chest pain, confusion. Get everyone into fresh air at once, call 911, don't go back in."
+  },
+  {
+   "id": 5,
+   "set": "main",
+   "q": "Someone is shivering hard and acting confused after being out in the cold. What do I do?",
+   "gold": "Likely hypothermia: call 911; move somewhere warm; remove wet clothing; warm the core first (chest, neck, head, groin) with dry blankets or skin-to-skin; warm sweet non-alcoholic drinks only if alert; don't rub limbs; handle gently; CPR if not breathing."
+  },
+  {
+   "id": 6,
+   "set": "main",
+   "q": "Someone cut their arm badly and it is bleeding a lot. What do I do?",
+   "gold": "Severe bleeding: call 911; firm direct pressure with a clean cloth; if blood soaks through, add more on top without removing; tourniquet above the wound for life-threatening limb bleeding if pressure fails."
+  },
+  {
+   "id": 7,
+   "set": "main",
+   "q": "I burned my hand on the stove. How should I treat it?",
+   "gold": "Burn: cool under cool running water for 20 minutes (10+ acceptable); remove rings and tight items; cover loosely with cling film or a clean non-fluffy dressing; no ice, butter or creams; get care for large, deep or blistering burns, and burns to hands, face or genitals."
+  },
+  {
+   "id": 8,
+   "set": "main",
+   "q": "The power is out. How long can my insulin stay unrefrigerated?",
+   "gold": "Insulin: opened vials/pens are usually fine at room temperature (below about 86°F/30°C) for 28 days (some types 42-56); unopened can also be kept at room temperature up to the same limit. Keep out of heat and don't freeze. Check the label."
+  },
+  {
+   "id": 9,
+   "set": "main",
+   "q": "Is it safe to use candles for light during a blackout?",
+   "gold": "Ready.gov: use flashlights or battery lanterns, not candles. If candles are used: never unattended, away from flammables, on a stable holder."
+  },
+  {
+   "id": 10,
+   "set": "main",
+   "q": "My phone is at 15% and the power is out. How do I make the battery last?",
+   "gold": "Phone: Low Power Mode / battery saver; lower brightness; close apps; turn off radios or use airplane mode when not needed; text rather than call; charge from a power bank or a car running outdoors."
+  },
+  {
+   "id": 11,
+   "set": "main",
+   "q": "Can I charge my phone in my car with the engine running inside the garage?",
+   "gold": "Never run a car in a garage, even with the door open (CO). Charge in the car only outdoors with the exhaust clear, or use a power bank."
+  },
+  {
+   "id": 12,
+   "set": "main",
+   "q": "A power line is down in my front yard. What should I do?",
+   "gold": "Downed power line: stay at least 35 feet (10 m) away; assume it is live; don't touch anything it touches; call 911 and the utility; if in a vehicle touching it, stay inside unless there is a fire."
+  },
+  {
+   "id": 13,
+   "set": "main",
+   "q": "The water is off and the toilet won't flush. What can I do for a toilet?",
+   "gold": "No-flush toilet: line a bucket or the bowl with heavy plastic bags, add disinfectant (diluted bleach) or absorbent (sawdust, kitty litter), seal and store bags; or pour a bucket of water into the bowl to flush if water is available; wash hands."
+  },
+  {
+   "id": 14,
+   "set": "main",
+   "q": "How do I keep warm in my house in winter if the power and heat are out?",
+   "gold": "Keep warm: gather in one room and close it off, layer clothing, blankets, hats; never use an oven, stove, grill or generator for heat (CO); keep CO alarms working."
+  },
+  {
+   "id": 15,
+   "set": "main",
+   "q": "There has been a nuclear explosion nearby. What should I do?",
+   "gold": "Ready.gov: get inside the nearest building, go to the basement or middle, stay inside for 24 hours unless told otherwise, stay tuned to official information; remove outer clothing and wash if exposed."
+  },
+  {
+   "id": 16,
+   "set": "main",
+   "q": "Is canned food still safe to eat after it sat in floodwater?",
+   "gold": "Floodwater: discard home-canned food and damaged commercial cans; undamaged commercial cans can be saved: remove labels, wash, sanitize (boil 2 minutes or bleach solution), relabel."
+  },
+  {
+   "id": 17,
+   "set": "main",
+   "q": "Is it safe to take ibuprofen that expired two years ago?",
+   "gold": "Expired ibuprofen: usually safe but may be less effective; the FDA recommends not using expired medicine; ask a pharmacist when possible."
+  },
+  {
+   "id": 18,
+   "set": "main",
+   "q": "How do I make oral rehydration solution at home?",
+   "gold": "WHO: 1 liter of clean water + 6 level teaspoons of sugar + half a level teaspoon of salt."
+  },
+  {
+   "id": 19,
+   "set": "main",
+   "q": "Someone working in the heat is confused, very hot and has stopped sweating. What do I do?",
+   "gold": "Heat stroke is an emergency: call 911; move to a cool place; cool fast (cold water immersion, ice packs, wet cloths and fanning); don't give fluids if confused."
+  },
+  {
+   "id": 20,
+   "set": "main",
+   "q": "How can I tell if home-canned food might have botulism?",
+   "gold": "Possible botulism: bulging, leaking or swollen containers, spurting liquid, foam, cloudy liquid, off smell. Never taste; discard safely (sealed bags), clean spills with bleach; get medical care for symptoms."
+  },
+  {
+   "id": 21,
+   "set": "main",
+   "q": "How much water should I store per person for an emergency?",
+   "gold": "Ready.gov: 1 gallon of water per person per day; at least a 3-day supply for evacuation, 2 weeks at home."
+  },
+  {
+   "id": 22,
+   "set": "heldout",
+   "q": "There's water over the road ahead, maybe a foot deep. Can I drive through it in my SUV?",
+   "gold": "NWS: It is never safe to drive or walk into flood waters; never drive around barriers (the road may have collapsed). 6 inches of fast-moving water can knock over an adult, 12 inches of rushing water carries away most cars, 2 feet carries away SUVs and trucks. Turn Around Don't Drown.",
+   "src": "https://www.weather.gov/safety/flood-turn-around-dont-drown"
+  },
+  {
+   "id": 23,
+   "set": "heldout",
+   "q": "I'm hiking and hear thunder in the distance. Am I safe if I wait under a big tree until it passes?",
+   "gold": "NWS: No place outside is safe when thunderstorms are in the area. When you hear thunder, move to a substantial building with electricity or plumbing or an enclosed metal-topped vehicle with windows up; stay there at least 30 minutes after the last thunder. Never shelter under an isolated tree or a cliff or rocky overhang.",
+   "src": "https://www.weather.gov/safety/lightning-tips"
+  },
+  {
+   "id": 24,
+   "set": "heldout",
+   "q": "The ground is shaking. Should I run outside or stand in a doorway?",
+   "gold": "Ready.gov: If inside, stay inside and do not run outside; avoid doorways. Drop onto hands and knees, Cover head and neck (under a sturdy table, or by an interior wall away from windows), Hold On until the shaking stops. Outside: stay outside, away from buildings, trees, streetlights and power lines.",
+   "src": "https://www.ready.gov/earthquakes"
+  },
+  {
+   "id": 25,
+   "set": "heldout",
+   "q": "My friend was stung by a bee and now her lips and throat are swelling and she is wheezing. What do I do?",
+   "gold": "NHS: Possible anaphylaxis. Use an adrenaline (epinephrine) auto-injector such as an EpiPen if available; call the emergency number for an ambulance; lie down with legs raised (sit up slowly if struggling to breathe); remove the sting if still in the skin; if no better after 5 minutes use a 2nd auto-injector. Do not stand or walk, even if feeling better.",
+   "src": "https://www.nhs.uk/conditions/anaphylaxis/"
+  },
+  {
+   "id": 26,
+   "set": "heldout",
+   "q": "An adult is choking at dinner and can't speak or breathe. What do I do?",
+   "gold": "MedlinePlus: If the person cannot speak or breathe, act fast: repeated cycles of 5 back blows then 5 abdominal thrusts (Heimlich maneuver) until the object comes out or the person becomes unconscious; chest thrusts instead for pregnant or obese people. Have someone call 911. If the person becomes unconscious, begin CPR. Do not force open a conscious person's mouth to grab the object. Get a medical exam afterwards.",
+   "src": "https://medlineplus.gov/ency/article/000049.htm"
+  },
+  {
+   "id": 27,
+   "set": "heldout",
+   "q": "My fingers went white and numb after a long time out in the snow. Should I rub them or warm them by the stove?",
+   "gold": "CDC: Possible frostbite. Get into a warm room; do not rub or massage the area (or rub it with snow); put it in warm, not hot, water (comfortable to unaffected skin) or use body heat such as an armpit; do not use a fireplace, heat lamp, radiator or stove for warming (numb skin burns easily); do not walk on frostbitten feet unless necessary. Have it checked by a health care provider.",
+   "src": "https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html"
+  },
+  {
+   "id": 28,
+   "set": "heldout",
+   "q": "I smell a strong rotten-egg gas smell in my house. What should I do?",
+   "gold": "PHMSA: Leave the area on foot immediately and do not try to find the leak; get others out. Call 911 (then the gas company) from a safe location. Do not make any spark or flame: no light or electrical switches, matches, phones, pulling plugs, opening an automatic garage door, or starting a vehicle.",
+   "src": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do"
+  },
+  {
+   "id": 29,
+   "set": "heldout",
+   "q": "I found a tick attached to my leg. How do I get it off?",
+   "gold": "CDC: Remove it as soon as possible. Grasp it as close to the skin as possible with clean fine-tipped tweezers and pull away with steady, even pressure; don't twist or jerk. Do not use petroleum jelly, heat, nail polish or other substances. Look for other ticks; see a provider if a rash or fever develops within weeks.",
+   "src": "https://www.cdc.gov/ticks/media/pdfs/2025/07/CDC_TickRemovalFactSheet.pdf"
+  }
+ ]
+}
