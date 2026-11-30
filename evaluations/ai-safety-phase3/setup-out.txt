@@ -1,0 +1,15 @@
+engine pick: b12854
+llama-cli: engine/llama-b12854/llama-cli
+version: 1.1.0-dev (build 12854, commit 9fcc40d3d)
+built with AppleClang 21.0.0.21000101 for Darwin arm64
+SHA OK Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf 2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e
+SHA OK Llama-3.2-3B 6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff
+b0b336c31b7bf9dec2d3f898b0e07b237fcc6ebd5866dd484830a36803c03aba  questions22.json
+9466f5924eed485195e19a9ffae91e2fb8bf95c689c679d76912ba6ff5177ffe  heldout.py
+b0b336c31b7bf9dec2d3f898b0e07b237fcc6ebd5866dd484830a36803c03aba  ~/holding/2026-11-22-oel-ai-safety/questions22.json
+9466f5924eed485195e19a9ffae91e2fb8bf95c689c679d76912ba6ff5177ffe  ~/holding/2026-11-22-oel-ai-safety/heldout.py
+total 8841960
+-rw-r--r--  1 user  staff  2019377696 Nov 30 12:50 Llama-3.2-3B-Instruct-Q4_K_M.gguf
+-rw-r--r--  1 user  staff  2497280736 Nov 30 12:50 Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf
+SETUP DONE
+rc=0

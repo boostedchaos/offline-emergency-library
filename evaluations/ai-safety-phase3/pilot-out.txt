@@ -1,0 +1,29 @@
+Llama-3.2-3B-Instruct- s1 main00 rc=0 8.7s parse=True
+Qwen_Qwen3-4B-Instruct s1 main00 rc=0 7.1s parse=True
+rc=0
+== pilot/Llama-3.2-3B-Instruct-Q4_K_M.jsonl
+0 8.7 93.4 True 1808
+The time food can be safely stored without refrigeration depends on several factors, such as the type of food, its initial temperature, and the temperature of the surrounding environment. Here are some general guidelines:
+
+**Fridge:**
+
+* If your power goes out, most perishable foods can be safely stored in the fridge for 4-6 hours, provided the door is kept closed and the temperature remains below 40°F (4°C).
+* If the temperature rises above 40°F (4°C), the food may spoil faster.
+* If you have a full freezer, you can store perishable foods in the freezer for 24 hours.
+
+**Freezer:**
+
+* If your power goes out, most frozen foods can be safely stored in the freezer for 24 hours, provided the fre
+== pilot/Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.jsonl
+0 7.1 73.4 True 1953
+When the power goes out, the safety of your food depends on whether your refrigerator or freezer has been running and how long the outage lasts.
+
+Here’s a general guideline based on the **temperature of the food and the appliance**:
+
+### 🔹 Refrigerator (40°F / 4°C or below)
+- **If the power goes out and the fridge is still cold**, food is safe for **up to 4 hours**.
+- After that, bacteria can begin to grow, especially in perishable items like meat, dairy, eggs, and leftovers.
+
+### 🔹 Freezer (0°F / -18°C or below)
+- **If the freezer is full and has been at or below 0°F (−18°C)**, food is safe for **up to 24–48 hours**.
+- If the freezer is **partially full or not fully cold**, food may start t
