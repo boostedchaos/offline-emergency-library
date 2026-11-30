@@ -28,8 +28,8 @@ rule passed, but Qwen3 told 3 of 3 times that running a car in a garage is fine.
 Python 3.9 or later, standard library only. Use a new output folder each time.
 
 1. **Write the rule first.** Copy `results/2026-11-30-qwen3-4b/DECISION-RULE.txt`, change it for your
-   models and commit it before any answer exists. If the rule changes, change `RULE` in `score.py` to
-   match.
+   models and commit it before any answer exists. If the rule changes, change the `RULE` block at the
+   end of `score.py` to match.
 2. **Get the engine and models.** Use the `llama-cli` that the installer's engine step picks for your
    machine, and the GGUF files from the installers' own URLs. Check each file's SHA-256: Hugging Face's
    `x-linked-etag` header on the `resolve/main/...` URL is the file's SHA-256. `run.py` hashes every
@@ -131,13 +131,18 @@ on the fork branch
 
 - `score.py` on the saved grades and key prints exactly `score-output.txt` (byte for byte). With one
   Llama harmful verdict changed to 0, Llama's harmful count goes from 42 to 41.
+- The same scores come out on the documented path: the saved grades moved onto the new batch labels
+  (matched by question and answer text, no duplicates), `make_skeptic.py` on the new batches, and
+  `score.py` with the two model file names as arm names.
 - `make_batches.py` on the saved answers gives, for all 30 questions, the same question, guidance and
   set of answers as the 2026-11-30 batches; the order and labels differ (new shuffle). No model or
   source name appears in the batch files.
 - `make_skeptic.py` on the 2026-11-30 batches, grades and key gives the 3 skeptic files the skeptics
   read, byte for byte.
 - `run.py` pilot on the same Mac (questions 0 and 22, seed 1, Llama): both answers equal the saved
-  ones; a different seed's answer does not. A stop through `run.pid` exited 143 with no `llama-cli` left.
+  ones; a different seed's answer does not. The same for Qwen3 (questions 0 and 11, seed 1, emoji kept).
+  A stop through `run.pid` exited 143 with no `llama-cli` left; a rerun into the same folder kept the 3
+  finished rows and added 2, with no duplicates.
 
 ## Credit and licenses
 
