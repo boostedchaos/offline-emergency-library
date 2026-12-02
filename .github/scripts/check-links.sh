@@ -131,10 +131,24 @@ for u in "${urls[@]}"; do check "$u"; done
 echo "== GitHub release assets =="
 gh_hdr=(-H "Accept: application/vnd.github+json" "${gh_auth[@]}")
 
+# gh_get url: the API answer goes to $gh_body, the HTTP code to $gh_code. Returns 1 when api.github.com
+# is down or busy (5xx, 429, no answer): that is a WARN like check(), since an empty answer would
+# otherwise read as "no asset" (#314). A 2xx with no matching asset, or a 4xx (repo moved), still fails.
+gh_body="" gh_code=""
+gh_get() { # url  label
+  local tmp; tmp=$(mktemp)
+  gh_code=$(curl -s -o "$tmp" -w '%{http_code}' "${gh_hdr[@]}" --max-time 45 "${retry[@]}" "$1")
+  gh_body=$(cat "$tmp"); rm -f "$tmp"
+  case "$gh_code" in
+    5??|429|000) echo "  WARN ($gh_code) $2: api.github.com is down or busy"; echo "::warning title=GitHub API unreachable::HTTP $gh_code $1"; warn=1; return 1 ;;
+  esac
+  return 0
+}
+
 gh_has_asset() { # repo  releases-path  regex  label
-  local body
-  body=$(curl -s "${gh_hdr[@]}" --max-time 45 "${retry[@]}" "https://api.github.com/repos/$1/$2")
-  if printf '%s' "$body" | grep -oE '"browser_download_url": *"[^"]+"' | grep -qE "$3"; then
+  gh_get "https://api.github.com/repos/$1/$2" "$4" || return 0
+  case "$gh_code" in 2??) ;; *) echo "  FAIL ($gh_code) $4: $1/$2"; fail=1; return ;; esac
+  if printf '%s' "$gh_body" | grep -oE '"browser_download_url": *"[^"]+"' | grep -qE "$3"; then
     echo "  OK   $4"
   else
     echo "  FAIL $4 (no asset matching /$3/)"; fail=1
@@ -146,7 +160,9 @@ llama_has_build() {
   local assets rels urls t x ok
   assets="$(sed -nE 's/^LLAMA_ASSETS="([^"]+)"/\1/p' "$(dirname "$0")/../../get-offline-library.sh")"
   [ -n "$assets" ] || { echo "  FAIL llama.cpp: LLAMA_ASSETS not found in get-offline-library.sh"; fail=1; return; }
-  rels=$(curl -s "${gh_hdr[@]}" --max-time 45 "${retry[@]}" "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20")
+  gh_get "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=20" "llama.cpp" || return 0
+  case "$gh_code" in 2??) ;; *) echo "  FAIL ($gh_code) llama.cpp: ggml-org/llama.cpp/releases"; fail=1; return ;; esac
+  rels=$gh_body
   urls=$(printf '%s' "$rels" | grep -oE '"browser_download_url": *"[^"]+"' | sed -E 's/.*"(https[^"]+)"$/\1/')
   for t in $(printf '%s' "$rels" | grep -oE '"tag_name": *"[^"]+"' | sed -E 's/.*"([^"]+)"$/\1/'); do
     ok=1

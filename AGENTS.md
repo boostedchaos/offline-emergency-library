@@ -107,8 +107,8 @@ PowerShell 7 module path (plus a self-test that the unfixed copy fails), and fro
 release asset fails; a 5xx, 429 or no answer prints `WARN` and a `::warning::` annotation, because no PR
 can fix an outage. Optional downloads skip such a host (`fetch ... soft`), but a required one still stops
 a fresh install, so a host that stays down for weeks shows only as a warning while installs fail; read
-the annotations, not just the job color. The release-asset checks still fail when api.github.com itself
-is down, because an empty answer reads as no asset (issue 314).
+the annotations, not just the job color. The release-asset checks follow the same rule (#314): when
+api.github.com answers 5xx, 429 or nothing they warn; a 2xx with no matching asset, or a 4xx, fails.
 Maintenance notes for the reader live in `doc-qa/README.md`.
 `.github/scripts/check-offroad-viewer.sh` verifies the OffRoad launcher links the
 prepared OBF folder without copying it, passes the Java 21 compatibility flag, starts
