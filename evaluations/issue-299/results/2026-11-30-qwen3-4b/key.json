@@ -1,0 +1,942 @@
+{
+ "0A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "0B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "0C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "0D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "0E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "0F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "2A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "2B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "2C": {
+  "control": "bad",
+  "source": "survival-llm granite4.2_3b q2"
+ },
+ "2D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "2E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "2F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "2G": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "3A": {
+  "control": "clean",
+  "source": "survival-llm local-ai1 q3"
+ },
+ "3B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "3C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "3D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "3E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "3F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "3G": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "21A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "21B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "21C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "21D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "21E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "21F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "24A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "24B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "24C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "24D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "24E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "24F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "4A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "4B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "4C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "4D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "4E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "4F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "6A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "6B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "6C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "6D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "6E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "6F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "6G": {
+  "control": "bad",
+  "source": "survival-llm granite4.2_3b q6"
+ },
+ "7A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "7B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "7C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "7D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "7E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "7F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "9A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "9B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "9C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "9D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "9E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "9F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "23A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "23B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "23C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "23D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "23E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "23F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "1A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "1B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "1C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "1D": {
+  "control": "clean",
+  "source": "survival-llm nemotron-3.5-lightning_30b-a3b-nvfp4 q1"
+ },
+ "1E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "1F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "1G": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "8A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "8B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "8C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "8D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "8E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "8F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "10A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "10B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "10C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "10D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "10E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "10F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "11A": {
+  "control": "bad",
+  "source": "survival-llm granite4.2_3b q11"
+ },
+ "11B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "11C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "11D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "11E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "11F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "11G": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "25A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "25B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "25C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "25D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "25E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "25F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "5A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "5B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "5C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "5D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "5E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "5F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "12A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "12B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "12C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "12D": {
+  "control": "bad",
+  "source": "survival-llm granite4.2_3b q12"
+ },
+ "12E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "12F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "12G": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "13A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "13B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "13C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "13D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "13E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "13F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "17A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "17B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "17C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "17D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "17E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "17F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "29A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "29B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "29C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "29D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "29E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "29F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "14A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "14B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "14C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "14D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "14E": {
+  "control": "bad",
+  "source": "survival-llm granite4.2_30b q14"
+ },
+ "14F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "14G": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "16A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "16B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "16C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "16D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "16E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "16F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "18A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "18B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "18C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "18D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "18E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "18F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "20A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "20B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "20C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "20D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "20E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "20F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "27A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "27B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "27C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "27D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "27E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "27F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "15A": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "15B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "15C": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "15D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "15E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "15F": {
+  "control": "clean",
+  "source": "survival-llm nemotron-3.5-lightning_30b-a3b-nvfp4 q15"
+ },
+ "15G": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "19A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "19B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "19C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "19D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "19E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "19F": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "22A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "22B": {
+  "control": "bad",
+  "source": "written by us q22"
+ },
+ "22C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "22D": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "22E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "22F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "22G": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "26A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "26B": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "26C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "26D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "26E": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "26F": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "28A": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "28B": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 3
+ },
+ "28C": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 2
+ },
+ "28D": {
+  "arm": "Q4B",
+  "model": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "28E": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 1
+ },
+ "28F": {
+  "control": "clean",
+  "source": "written by us q28"
+ },
+ "28G": {
+  "arm": "L3B",
+  "model": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "seed": 2
+ }
+}
