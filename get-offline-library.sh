@@ -1275,7 +1275,8 @@ chmod +x "$BIN" 2>/dev/null
 LIBDIR="$(dirname "$BIN")"
 export LD_LIBRARY_PATH="$LIBDIR${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" DYLD_LIBRARY_PATH="$LIBDIR${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
 echo "__NOTE__"
-echo "The AI is a helper for finding and summarizing info - for anything safety-critical, follow the bundled manuals."
+echo "Warning: this AI can give wrong or dangerous advice, for example on carbon monoxide, insulin or heat stroke."
+echo "In an emergency, call your local emergency number. For anything safety-critical, follow the bundled manuals."
 exec "$BIN" -m "$DIR/models/__MODEL__" __ARGS__
 EOS
 sed -i.bak -e "s|__TOOL__|$2|" -e "s|__MODEL__|$3|" -e "s|__GPU__|$4|" -e "s|__ARGS__|$5|" -e "s|__NOTE__|$6|" "$AO/$1" && rm -f "$AO/$1.bak"
@@ -1293,7 +1294,8 @@ fi
 make_bat(){ # file  title  exe  model  args  [note]
   { echo "@echo off"; echo "title $2"; echo 'cd /d "%~dp0"'
     [ -n "$6" ] && printf '%s\n' "$6"
-    echo 'echo The AI is a helper for finding and summarizing info - for anything safety-critical, follow the bundled manuals.'
+    echo 'echo Warning: this AI can give wrong or dangerous advice, for example on carbon monoxide, insulin or heat stroke.'
+    echo 'echo In an emergency, call your local emergency number. For anything safety-critical, follow the bundled manuals.'
     echo "\"%~dp0$3\" -m \"%~dp0models\\$4\" $5"; echo "pause"; } | sed 's/$/\r/' > "$AO/$1"
 }
 if [ -z "${ONLY:-}" ]; then

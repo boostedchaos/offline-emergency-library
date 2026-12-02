@@ -9,6 +9,11 @@ different AI models** so it works on anything from a weak laptop to a gaming PC:
 
 Once this folder is on your drive, you never need the internet again to use it.
 
+> **Warning: the chat can give dangerous advice,** for example on carbon monoxide, insulin
+> or heat stroke. If professional help is reachable, get it first: call your local emergency
+> number (911 in the US). For medical and survival steps, check the bundled manuals first,
+> not the chat.
+
 > **How to use the AI well:** think of it as a fast **assistant** over the kit - great for
 > brainstorming, checklists and summarizing. For medical or survival questions, start with
 > **Ask the manuals** (`AI-Offline\Manual-QA\`): it searches downloaded manual text, shows
