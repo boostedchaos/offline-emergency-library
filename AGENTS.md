@@ -103,6 +103,12 @@ PowerShell 7 module path (plus a self-test that the unfixed copy fails), and fro
 (`OEL_REQUIRE_PWSH=1` in CI; skipped locally without it).
 `.github/scripts/check-doc-sources.sh` verifies that published manual text still matches
 `sources.tsv`; a changed publisher file must be reviewed, not silently re-hashed. Archive.org timeouts and 5xx are warnings; only a 4xx or changed text fails.
+`.github/scripts/check-links.sh` (Upstream source health job) follows the same rule: a 4xx or a missing
+release asset fails; a 5xx, 429 or no answer prints `WARN` and a `::warning::` annotation, because no PR
+can fix an outage. Optional downloads skip such a host (`fetch ... soft`), but a required one still stops
+a fresh install, so a host that stays down for weeks shows only as a warning while installs fail; read
+the annotations, not just the job color. The release-asset checks still fail when api.github.com itself
+is down, because an empty answer reads as no asset (issue 314).
 Maintenance notes for the reader live in `doc-qa/README.md`.
 `.github/scripts/check-offroad-viewer.sh` verifies the OffRoad launcher links the
 prepared OBF folder without copying it, passes the Java 21 compatibility flag, starts

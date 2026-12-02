@@ -2,7 +2,7 @@
 # Verifies that every upstream source the installers depend on still resolves.
 # Used by CI (weekly + on push) to catch a provider changing a path before users do.
 set -u
-fail=0
+fail=0 warn=0
 
 # plain URL checks (expect 2xx/3xx after following redirects)
 urls=(
@@ -113,11 +113,15 @@ check() { # url
   case "$1" in https://api.github.com/*) auth=("${gh_auth[@]}");; esac
   # -r 0-0: ask for one byte, so a PDF or Java build is not downloaded in full (206 counts as OK).
   code=$(curl -s -L -r 0-0 -o /dev/null -w '%{http_code}' --max-time 45 "${retry[@]}" "${auth[@]}" -A "oel-ci" "$1")
-  if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then
-    echo "  OK  ($code)  $1"
-  else
-    echo "  FAIL ($code) $1"; fail=1
-  fi
+  # A 4xx means the path moved or is gone: fail. A 5xx, 429 or no answer (000) is the host being
+  # down or busy, which no PR can fix: warn, so an outage that lasts weeks (Gutenberg, Nov 2026)
+  # does not turn every PR red. Optional downloads skip such a host (fetch ... soft, #298), but a
+  # required one (e.g. MedlinePlus XML) still stops a fresh install. Same rule as check-doc-sources.sh.
+  case "$code" in
+    [23]??) echo "  OK  ($code)  $1" ;;
+    5??|429|000) echo "  WARN ($code) $1"; echo "::warning title=Upstream source unreachable::HTTP $code $1"; warn=1 ;;
+    *) echo "  FAIL ($code) $1"; fail=1 ;;
+  esac
 }
 
 echo "== Upstream download sources =="
@@ -162,4 +166,5 @@ if [ "$fail" -ne 0 ]; then
   echo "One or more upstream sources failed. The installers may need updating."
   exit 1
 fi
-echo "All upstream sources resolve."
+[ "$warn" -ne 0 ] && echo "Some hosts did not answer (WARN lines above); no path is known to have moved."
+echo "No upstream source has moved or gone."
