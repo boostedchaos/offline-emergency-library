@@ -8,7 +8,7 @@
 #   flags: --lite  --skip-wikipedia  --skip-maps  --skip-models
 #   opt-in: --browser-maps   street maps in any web browser (US states, ~16.5 GB for all of the US)
 #   opt-in: --extra-zims     Wikivoyage travel guide + Wikibooks textbooks (Kiwix ZIM, ~5.8 GB)
-#   opt-in: --translate      offline translator (Qwen3 4B model on the AI engine, ~2.5 GB)
+#   opt-in: --translate      offline translator (the light chat's Qwen3 4B model on the AI engine; no extra download)
 #   opt-in: --medlineplus    MedlinePlus plain-language health topics (public domain, ~30 MB)
 #   add to a finished drive: --only <piece>[,<piece>...] -d <drive>   (#74)
 #     pieces: translate medlineplus extra-zims browser-maps education kolibri wikipedia
@@ -258,7 +258,7 @@ est(){ EST="$EST$1|$2
 "; }
 space_estimate(){
   EST=""
-  [ -z "$ONLY" ] && est 6.3 "core (AI engine, 3B model, medical, survival, manuals, Kiwix, phone apps)"
+  [ -z "$ONLY" ] && est 8.6 "core (AI engine, 4B chat and 3B reader models, medical, survival, manuals, Kiwix, phone apps)"
   [ "$SKIP_MODELS" = 0 ] && est 8.9 "8B + 7B AI models"
   [ "$LITE" = 0 ] && [ -z "$ONLY" ] && est 4.5 "GPT4All, iFixit, Appropedia"
   [ "$SKIP_WIKI" = 0 ] && est 49.1 "Wikipedia"
@@ -275,7 +275,8 @@ space_estimate(){
   fi
   [ "$EDU" = 1 ] && est 168 "Khan Academy"
   [ "$EXTRA_ZIMS" = 1 ] && est 5.8 "Wikivoyage + Wikibooks"
-  [ "$TRANSLATE" = 1 ] && est 2.3 "translator model"
+  [ "$TRANSLATE" = 1 ] && est 0 "translator (uses the light chat model)"
+  [ "$TRANSLATE" = 1 ] && [ -n "$ONLY" ] && est 2.3 "4B model, if the drive does not have it yet"
   [ "$MEDLINEPLUS" = 1 ] && est 0.1 "MedlinePlus health topics"
   EST_GB="$(printf '%s' "$EST" | LC_ALL=C awk -F'|' '{s+=$1} END{printf "%.1f", s}')"
 }
@@ -699,19 +700,21 @@ MQ7="$HF/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
 TR_MODEL="Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
 MTR="$HF/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/main/$TR_MODEL"
 GGUF_URLS="$M3B $M8B $MQ7 $MTR"   # for the self-check (only files on the drive are checked)
-if [ -z "$ONLY" ]; then fetch_remote "$M3B" "$ROOT/AI-Offline/models/${M3B##*/}"; log "model: Llama-3.2-3B done"; fi
+if [ -z "$ONLY" ]; then fetch_remote "$M3B" "$ROOT/AI-Offline/models/${M3B##*/}"; log "model: Llama-3.2-3B done (manual Q&A reader)"; fi
+# The light chat, the web UI and the translator all run Qwen3 4B (#299: fewer harmful answers than
+# Llama 3.2 3B in a blind test, evaluations/issue-299). A full run always gets it; --only translate
+# gets it for a drive made before the switch.
+if [ -z "$ONLY" ] || [ "$TRANSLATE" = 1 ]; then
+  fetch_remote "$MTR" "$ROOT/AI-Offline/models/$TR_MODEL"; log "model: Qwen3-4B done (light chat, web UI, translator)"
+fi
 if [ "$SKIP_MODELS" = 0 ]; then
   fetch_remote "$M8B" "$ROOT/AI-Offline/models/${M8B##*/}"; log "model: Llama-3.1-8B done"
   fetch_remote "$MQ7" "$ROOT/AI-Offline/models/${MQ7##*/}"; log "model: Qwen2.5-7B done"
 else
   log "models: large models skipped"
 fi
-# Translator (opt-in): one small multilingual model run by the same engine, so no new runtime.
-if [ "$TRANSLATE" = 1 ]; then
-  fetch_remote "$MTR" "$ROOT/AI-Offline/models/$TR_MODEL"; log "model (translator): $TR_MODEL done"
-else
-  log "=== Translator not selected - add --translate to include (~2.5 GB) ==="
-fi
+# Translator (opt-in): the light chat's model with an interpreter prompt, so no new runtime or download.
+[ "$TRANSLATE" = 1 ] || log "=== Translator not selected - add --translate to include (no extra download: it uses the light chat model) ==="
 
 # ================================================================ 3. GPT4All
 log "=== [3/8] GPT4All (offline document Q&A) ==="
@@ -1283,12 +1286,12 @@ sed -i.bak -e "s|__TOOL__|$2|" -e "s|__MODEL__|$3|" -e "s|__GPU__|$4|" -e "s|__A
 chmod +x "$AO/$1" 2>/dev/null
 }
 if [ -z "${ONLY:-}" ]; then   # --only writes just the launchers of the piece it adds (#74)
-make_sh "chat-3B-light.sh"   llama-cli    "Llama-3.2-3B-Instruct-Q4_K_M.gguf"      0 "-c 4096" "Offline AI - Llama 3.2 3B (light). Ctrl+C to quit."
+make_sh "chat-3B-light.sh"   llama-cli    "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" 0 "-c 4096" "Offline AI - Qwen3 4B (light). Ctrl+C to quit."
 if [ "$LITE" = 0 ] && [ "$SKIP_MODELS" = 0 ]; then
 make_sh "chat-8B-smart.sh"   llama-cli    "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf" 0 "-c 4096" "Offline AI - Llama 3.1 8B (smart). Ctrl+C to quit."
 make_sh "chat-GPU-Qwen7B.sh" llama-cli    "Qwen2.5-7B-Instruct-Q4_K_M.gguf"        1 "-c 4096 -ngl 99" "Offline AI - Qwen2.5 7B on the GPU (Metal on a Mac, Vulkan on Linux)."
 fi
-make_sh "web-ui.sh"          llama-server "Llama-3.2-3B-Instruct-Q4_K_M.gguf"      0 "-c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost" "Open http://127.0.0.1:8080 when it says 'server is listening'."
+make_sh "web-ui.sh"          llama-server "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" 0 "-c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost" "Open http://127.0.0.1:8080 when it says 'server is listening'."
 fi
 # .bat launchers: same text as Get-OfflineLibrary.ps1 writes, with Windows (CRLF) line ends.
 make_bat(){ # file  title  exe  model  args  [note]
@@ -1299,13 +1302,13 @@ make_bat(){ # file  title  exe  model  args  [note]
     echo "\"%~dp0$3\" -m \"%~dp0models\\$4\" $5"; echo "pause"; } | sed 's/$/\r/' > "$AO/$1"
 }
 if [ -z "${ONLY:-}" ]; then
-make_bat "CHAT-3B-light.bat"   "Offline AI - Llama 3.2 3B (light)" 'engine\x64\llama-cli.exe' "Llama-3.2-3B-Instruct-Q4_K_M.gguf" "-c 4096"
+make_bat "CHAT-3B-light.bat"   "Offline AI - Qwen3 4B (light)"     'engine\x64\llama-cli.exe' "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" "-c 4096"
 if [ "$LITE" = 0 ] && [ "$SKIP_MODELS" = 0 ]; then
 make_bat "CHAT-8B-smart.bat"   "Offline AI - Llama 3.1 8B (smart)" 'engine\x64\llama-cli.exe' "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf" "-c 4096"
 make_bat "CHAT-GPU-Qwen7B.bat" "Offline AI - Qwen2.5 7B (GPU)"     'engine\vulkan-x64\llama-cli.exe' "Qwen2.5-7B-Instruct-Q4_K_M.gguf" "-c 4096 -ngl 99" 'echo If this errors with out-of-memory, your GPU is too small - change -ngl 99 to a lower
 echo number (e.g. -ngl 20) or use a CPU launcher instead.'
 fi
-make_bat "WEB-UI.bat"          "Offline AI - Web UI"               'engine\x64\llama-server.exe' "Llama-3.2-3B-Instruct-Q4_K_M.gguf" "-c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost" 'echo When it says "server listening", open a browser to http://127.0.0.1:8080'
+make_bat "WEB-UI.bat"          "Offline AI - Web UI"               'engine\x64\llama-server.exe' "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" "-c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost" 'echo When it says "server listening", open a browser to http://127.0.0.1:8080'
 fi
 if [ "$TRANSLATE" = 1 ]; then
 # Same text as Get-OfflineLibrary.ps1. No batch special characters, and no | & or \ (sed) in the prompt or notes.
