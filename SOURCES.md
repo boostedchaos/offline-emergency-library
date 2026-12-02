@@ -14,6 +14,7 @@ restriction markers and the per-PDF breakdown, see [DATA-SOURCES.md](DATA-SOURCE
 | Chat model — Llama 3.1 8B | `models` | [Llama 3.1 Community](https://www.llama.com/llama3_1/license/) | <https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF> |
 | Chat model — Qwen2.5 7B | `models` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | <https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF> |
 | Light chat, web UI and translator model — Qwen3 4B | `core` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | <https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF> |
+| Translator — the same Qwen3 4B file (no extra download) | `translate` | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | <https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF> |
 | Document Q&A app — GPT4All | `gpt4all-repair` | [MIT](https://github.com/nomic-ai/gpt4all/blob/main/LICENSE.txt) | <https://github.com/nomic-ai/gpt4all> |
 | Kiwix desktop reader | `core` | [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) | <https://download.kiwix.org/release/kiwix-desktop/> |
 | Wikipedia (full, no images) | `wikipedia` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | <https://download.kiwix.org/zim/wikipedia/> |
