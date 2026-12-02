@@ -73,7 +73,7 @@ When this skill is invoked, your job is simple:
   guide and **Wikibooks** open textbooks (Kiwix ZIM, ~5.8 GB, CC BY-SA) in `Extra-Archives\`. Only
   add it if the user asks for travel guides or textbooks.
 - **The translator is opt-in.** `-Translate` / `--translate` adds a two-way offline text
-  translator (`AI-Offline\TRANSLATE.bat` / `translate.sh`; Qwen3 4B model, ~2.5 GB, Apache 2.0)
+  translator (`AI-Offline\TRANSLATE.bat` / `translate.sh`; the light chat's Qwen3 4B model, no extra download, Apache 2.0)
   that runs on the bundled AI engine. Only add it if the user asks for translation or for
   talking with people who speak another language.
 - **MedlinePlus health topics are opt-in.** `-MedlinePlus` / `--medlineplus` adds the public-domain

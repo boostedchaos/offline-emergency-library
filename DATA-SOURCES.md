@@ -26,10 +26,10 @@ the selector; everything else is part of a normal install.
 | What | Source | License |
 |---|---|---|
 | **AI engine — llama.cpp** | `https://github.com/ggml-org/llama.cpp` — release builds resolved from `https://api.github.com/repos/ggml-org/llama.cpp/releases`, then fetched as `https://github.com/ggml-org/llama.cpp/releases/download/<tag>/llama-<tag>-bin-<platform>.<ext>` (`.zip` on Windows, `.tar.gz` on macOS/Linux) | MIT |
-| **Chat model — Llama 3.2 3B Instruct (GGUF)** | `https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF` | Llama 3.2 Community License |
+| **Manual Q&A reader model — Llama 3.2 3B Instruct (GGUF)** | `https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF` | Llama 3.2 Community License |
 | **Chat model — Llama 3.1 8B Instruct (GGUF)** *(default; skip with `--skip-models` or `--lite`)* | `https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF` | Llama 3.1 Community License |
 | **Chat model — Qwen2.5 7B Instruct (GGUF)** *(default; skip with `--skip-models` or `--lite`)* | `https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF` | Apache-2.0 |
-| **Translator model — Qwen3 4B Instruct (GGUF)** *(opt-in: `--translate`)* | `https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF` | Apache-2.0 |
+| **Light chat, web UI and translator model — Qwen3 4B Instruct 2507 (GGUF)** | `https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF` | Apache-2.0 |
 | **Document Q&A app — GPT4All** *(default; skipped by `--lite`)* | `https://github.com/nomic-ai/gpt4all` — installer resolved from the repo's GitHub releases | MIT |
 
 > Model files are fetched from each Hugging Face repo as `.../resolve/main/<file>.gguf`.

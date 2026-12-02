@@ -20,7 +20,7 @@ param(
                             #   -Region US_texas   -Region world   (see -ListRegions)
   [switch]$ListRegions,     # print available map regions (optionally filtered by -Filter) and exit
   [string]$Filter,          # substring filter used with -ListRegions
-  [switch]$Lite,            # quick start: 3B AI, medical/survival references and regional maps
+  [switch]$Lite,            # quick start: small 4B AI chat, medical/survival references and regional maps
   [switch]$SkipWikipedia,   # Wikipedia is the biggest (~49 GB ZIM); allow skipping
   [switch]$SkipMaps,        # OsmAnd maps (~17 GB for US); allow skipping
   [switch]$SkipModels,      # the large AI chat models (~9 GB)
@@ -448,7 +448,7 @@ function Fetch-Sized($url,$out,$bytes,[switch]$Soft){
 # Remote-Size); with no size known, see Fetch-Sized.
 function Fetch-Remote($url,$out){ Fetch-Sized $url $out (Remote-Size $url) }
 if($UseAria){ Log 'Downloader: aria2 (fast, multi-connection)' } else { Log "Downloader: curl (tip: install 'aria2' for much faster downloads)" }
-if($Lite -and -not $PSBoundParameters.ContainsKey('Selection') -and -not $Guided){ Log "Lite preset: 3B AI, medical/survival references and maps for '$Region' (unless skipped). Size depends on region; use -Region for a small area or -SkipMaps. Re-run without -Lite to add the full library." }
+if($Lite -and -not $PSBoundParameters.ContainsKey('Selection') -and -not $Guided){ Log "Lite preset: small 4B AI chat, medical/survival references and maps for '$Region' (unless skipped). Size depends on region; use -Region for a small area or -SkipMaps. Re-run without -Lite to add the full library." }
 if($SelList -and -not $Guided){ Log "Selection from ${Selection}: $SelList (same as: $SelSame)" }
 if($Guided){ Log "Guided install: $SelList (same as: $GuidedCmd)" }
 if($Only){ Log "Adding to the finished library: $($Only -join ', ') (nothing else is downloaded)" }

@@ -37,13 +37,13 @@ fans, networking and converter losses at the measurement boundary. A charger's
 <p>Searching a local PDF or ZIM normally needs less sustained computation than
 generating AI text. The screen and the device's idle load still use energy.
 An 8B/7B model can keep the CPU/GPU busy; do not budget it as if it were reading.</p>
-<p>Prefer the <strong>3B model</strong> for brief questions; close the chat/server afterward.
+<p>Prefer the <strong>light model</strong> (<code>CHAT-3B-light</code>) for brief questions; close the chat/server afterward.
 Use manuals directly for safety-critical decisions. Model size alone does not
 predict Wh per answer: hardware, response length and time taken also matter.
 Measure before depending on a runtime estimate.</p>
 <p>For a smaller initial download, use <strong><code>-Lite</code> / <code>--lite</code></strong>, paired with a small
-<strong><code>-Region</code> / <code>--region</code></strong> or <strong><code>-SkipMaps</code> / <code>--skip-maps</code></strong>. Lite keeps the 3B
-model but omits the larger models and several big archives. It reduces download
+<strong><code>-Region</code> / <code>--region</code></strong> or <strong><code>-SkipMaps</code> / <code>--skip-maps</code></strong>. Lite keeps the small
+chat model but omits the larger models and several big archives. It reduces download
 and storage work, <strong>not</strong> the power draw automatically. Maps still default to
 the whole US; lite does not remove files already present.</p>
 <h2>2. Choose a charging route</h2>

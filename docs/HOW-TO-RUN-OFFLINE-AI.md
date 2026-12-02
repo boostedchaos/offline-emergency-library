@@ -49,7 +49,8 @@ E:\AI-Offline\
 │   ├─ macos-arm64\ macos-x64\                  <- engines for Macs (Apple Silicon / Intel)
 │   └─ linux-x64\ linux-arm64\ linux-vulkan-x64\ <- engines for Linux (CPU / ARM / GPU)
 ├─ models\               <- The AI "brains" (the actual model files)
-│   ├─ Llama-3.2-3B-Instruct-Q4_K_M.gguf        (~1.9 GB)  CPU, light
+│   ├─ Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf  (~2.3 GB)  CPU, light chat, web UI, translator
+│   ├─ Llama-3.2-3B-Instruct-Q4_K_M.gguf        (~1.9 GB)  manual Q&A reader
 │   ├─ Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf   (~4.6 GB)  CPU, smarter
 │   └─ Qwen2.5-7B-Instruct-Q4_K_M.gguf          (~4.4 GB)  GPU (6GB card)
 └─ HOW-TO-RUN-OFFLINE-AI.(md/html/txt)   <- The documentation
@@ -68,7 +69,7 @@ E:\AI-Offline\
 ## 2. Quick start (the easy way)
 
 1. Open the `E:\AI-Offline` folder.
-2. **Double-click `CHAT-3B-light.bat`** (works on almost any computer).
+2. **Double-click `CHAT-3B-light.bat`** (works on most computers with 6 GB RAM or more).
 3. A black window opens. Wait a few seconds for the model to load.
 4. When it says it's ready, **type a question and press Enter.**
 5. The AI answers. Keep chatting. Press **Ctrl+C** (or close the window) to quit.
@@ -112,15 +113,18 @@ There are **three** models included, one for each kind of computer:
 
 | Model (launcher) | Size | Runs on | Needs | Speed | Smartness |
 |---|---|---|---|---|---|
-| Llama-3.2-3B  (`CHAT-3B-light.bat`) | 1.9 GB | CPU | ~4 GB RAM | Fast | Good |
+| Qwen3-4B  (`CHAT-3B-light.bat`) | 2.3 GB | CPU | ~6 GB RAM | Fast | Good |
 | Llama-3.1-8B  (`CHAT-8B-smart.bat`) | 4.6 GB | CPU | ~8 GB RAM | Slower | Better |
 | Qwen2.5-7B  (`CHAT-GPU-Qwen7B.bat`) | 4.4 GB | **GPU** | ~6 GB VRAM | **Fastest*** | Better |
+
+The light launcher keeps its old name, `CHAT-3B-light`, but since the #299 safety test it runs Qwen3 4B, which gave fewer harmful answers than Llama 3.2 3B in a blind test. The Llama 3.2 3B file in `models` is the one the manual Q&A reader uses.
 
 \* Fastest *when* it runs on a graphics card. On a 6 GB GPU the whole model fits in
 video memory, so answers come back much quicker than on CPU.
 
 Rule of thumb:
-- **Old / low-spec / 4 GB RAM laptop, no decent GPU** → use the **3B** model (CPU).
+- **Old / low-spec laptop (6 GB RAM), no decent GPU** → use the **light** model (`CHAT-3B-light`, CPU).
+  With only 4 GB RAM, see "not enough memory" in section 6.
 - **Modern laptop or desktop, 8 GB+ RAM, no decent GPU** → use the **8B** model (CPU).
 - **Has a graphics card with ~6 GB memory or more** → use the **Qwen 7B GPU** model.
 
@@ -139,7 +143,7 @@ fails or you copied the folder somewhere else.
 2. Paste this (adjust the drive/path if the folder is somewhere else):
 
    ```
-   "E:\AI-Offline\engine\x64\llama-cli.exe" -m "E:\AI-Offline\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf" -c 4096
+   "E:\AI-Offline\engine\x64\llama-cli.exe" -m "E:\AI-Offline\models\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" -c 4096
    ```
 
 3. Press Enter, wait for it to load, then type your message.
@@ -148,7 +152,7 @@ fails or you copied the folder somewhere else.
 folder instead of `x64`:
 
    ```
-   "E:\AI-Offline\engine\arm64\llama-cli.exe" -m "E:\AI-Offline\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf" -c 4096
+   "E:\AI-Offline\engine\arm64\llama-cli.exe" -m "E:\AI-Offline\models\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" -c 4096
    ```
 
 **On a computer with a graphics card (GPU acceleration)**, use the `vulkan-x64`
@@ -195,7 +199,7 @@ memory and only postpones the limit.
 
 ### Web interface by hand
    ```
-   "E:\AI-Offline\engine\x64\llama-server.exe" -m "E:\AI-Offline\models\Llama-3.2-3B-Instruct-Q4_K_M.gguf" -c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost
+   "E:\AI-Offline\engine\x64\llama-server.exe" -m "E:\AI-Offline\models\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" -c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost
    ```
    Then open **http://127.0.0.1:8080** in any browser.
 
@@ -213,7 +217,7 @@ Because the model and the engine are both inside this folder, nothing else needs
 to be installed. This is why it works in an emergency with no internet.
 
 > Tip: Keep a copy on a USB flash drive (you'll need one that is at least 16 GB).
-> The 3B model alone + engine fits on an 8 GB stick.
+> The light model alone + engine fits on an 8 GB stick.
 
 ---
 
@@ -224,7 +228,7 @@ to be installed. This is why it works in an emergency with no internet.
   internet. The llama.cpp engine is open-source and safe.
 
 **A .bat window flashes and closes instantly**
-- The model file may still be downloading or missing. Check that the three `.gguf`
+- The model file may still be downloading or missing. Check that the `.gguf`
   files exist in the `models` folder and are the full size (see the table above).
 - Run the manual command in section 4 from a Command Prompt so you can read the
   error message (the window stays open).
@@ -237,12 +241,14 @@ to be installed. This is why it works in an emergency with no internet.
 - No compatible GPU at all? Ignore the GPU launcher; the CPU ones are all you need.
 
 **"not enough memory" / it crashes while loading**
-- Use the smaller **3B** model.
+- The light model (Qwen3 4B) needs about **6 GB RAM** (4.6 GiB peak in a CPU test). On a 4 GB
+  machine, run the 3B model by hand: use the command in section 4 with
+  `Llama-3.2-3B-Instruct-Q4_K_M.gguf` in place of `Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf`.
 - Lower the context: change `-c 4096` to `-c 2048`.
 - Close other programs (browsers especially) to free RAM.
 
 **It's very slow**
-- That's normal on older CPUs, especially with the 8B model. Use the 3B model.
+- That's normal on older CPUs, especially with the 8B model. Use the light model (`CHAT-3B-light`).
 - Add `-t N` where N is your number of CPU cores (e.g. `-t 8`).
 
 **The web UI page won't open**
@@ -294,12 +300,14 @@ to be installed. This is why it works in an emergency with no internet.
     use the Mac's GPU (Metal) automatically.
   - Linux builds: `engine/linux-x64`, `engine/linux-arm64`, and `engine/linux-vulkan-x64` (GPU).
 - **Format:** GGUF, Q4_K_M quantization (4-bit) — small size, good quality.
-- **Models (3):**
-  - Meta Llama 3.2 3B Instruct — general assistant, very light (CPU).
+- **Models (4):**
+  - Qwen3 4B Instruct 2507 — light general assistant (CPU); also runs the web UI and the translator.
+  - Meta Llama 3.2 3B Instruct — used by the manual Q&A reader (CPU); the 4 GB RAM fallback.
   - Meta Llama 3.1 8B Instruct — stronger general knowledge & reasoning (CPU).
   - Qwen 2.5 7B Instruct — strong all-rounder, sized to fit a ~6 GB GPU (GPU).
 - **Source URLs (only needed if you ever want to re-download):**
   - Engine: https://github.com/ggml-org/llama.cpp/releases (the build named in `engine/BUILD.txt`)
+  - 4B:  https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF
   - 3B:  https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF
   - 8B:  https://huggingface.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF
   - 7B:  https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF

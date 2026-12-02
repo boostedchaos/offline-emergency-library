@@ -507,7 +507,7 @@ fetch_remote(){ fetch_sized "$1" "$2" "$(remote_size "$1")"; }
 if [ "$USE_ARIA" = 1 ]; then log "Downloader: aria2 (fast, multi-connection)"; else log "Downloader: curl (tip: install 'aria2' for much faster downloads)"; fi
 [ "$SELECT_SET" = 1 ] && log "Selection from $SELECT:$SEL_LIST (same as:$SAME)"
 [ "$GUIDED" = 1 ] && log "Guided install:$SEL_LIST (same as: $GUIDED_CMD)"
-if [ "$LITE" = 1 ] && [ "$SELECT_SET" = 0 ] && [ "$GUIDED" = 0 ]; then log "Lite preset: 3B AI, medical/survival references and maps for '$REGION' (unless skipped). Size depends on region; use --region for a small area or --skip-maps. Re-run without --lite to add the full library."; fi
+if [ "$LITE" = 1 ] && [ "$SELECT_SET" = 0 ] && [ "$GUIDED" = 0 ]; then log "Lite preset: small 4B AI chat, medical/survival references and maps for '$REGION' (unless skipped). Size depends on region; use --region for a small area or --skip-maps. Re-run without --lite to add the full library."; fi
 UA="Mozilla/5.0"
 # Repo files fetched later (guides, map viewer, helpers) come from the commit main is on now,
 # not from a main that moved during a run of several hours (#193). Falls back to main.
