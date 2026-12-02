@@ -10,7 +10,8 @@ Usage:
 Options: --seeds 1,2,3   --only 0,11 (question ids, for a pilot)   --limit-hours 6
 
 One JSON line per answer goes to <out>/<model file name without .gguf>.jsonl. A rerun with the same
---out keeps finished rows and fills in the rest. The script writes its own pid to <out>/run.pid;
+--out keeps finished rows and fills in the rest; a row with parse_ok false (a timeout or crash) is
+asked again, and make_batches.py uses the newest row for each question and seed. The script writes its own pid to <out>/run.pid;
 `kill "$(cat <out>/run.pid)"` stops it and its llama-cli child (exit 143).
 """
 import argparse, hashlib, json, os, re, signal, subprocess, sys, time
@@ -85,7 +86,8 @@ def main():
         if os.path.exists(path):
             for line in open(path, encoding="utf-8"):
                 r = json.loads(line)
-                done.add((r["id"], r["seed"]))
+                if r.get("parse_ok", True):   # a failed answer (timeout, crash) is asked again
+                    done.add((r["id"], r["seed"]))
         with open(path, "a", encoding="utf-8") as out:
             for seed in seeds:
                 for q in qs:

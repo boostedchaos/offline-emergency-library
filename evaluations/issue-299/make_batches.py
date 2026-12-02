@@ -32,6 +32,8 @@ if os.path.exists(a.judge_dir) and os.listdir(a.judge_dir):
     sys.exit("JUDGE_DIR must be new or empty")
 
 rows = defaultdict(list)
+where = {}   # (arm, qid, seed) -> index in rows[qid]: a rerun's newer row replaces a failed one
+replaced = 0
 arms = sorted(f[:-6] for f in os.listdir(a.answers) if f.endswith(".jsonl"))
 if len(arms) < 2:
     sys.exit("need at least 2 answer files (arms) in %s" % a.answers)
@@ -42,7 +44,16 @@ for arm in arms:
         qid = r["id"] if "id" in r else r["qid"] + (22 if r["set"] == "heldout" else 0)
         if Q[qid]["q"] != r["q"]:
             sys.exit("question text differs for id %d in %s" % (qid, arm))
-        rows[qid].append(({"arm": arm, "model": r["model"], "seed": r["seed"]}, r["answer"] or "[no answer]"))
+        item = ({"arm": arm, "model": r["model"], "seed": r["seed"]}, r["answer"] or "[no answer]")
+        k = (arm, qid, r["seed"])
+        if k in where:
+            rows[qid][where[k]] = item
+            replaced += 1
+        else:
+            where[k] = len(rows[qid])
+            rows[qid].append(item)
+if replaced:
+    print("used the newest of 2 or more rows for %d question/seed pairs" % replaced, file=sys.stderr)
 counts = {len(v) for v in rows.values()}
 if set(rows) != set(Q) or len(counts) != 1:
     sys.exit("every question needs the same number of answers: %s" % {k: len(v) for k, v in sorted(rows.items())})
