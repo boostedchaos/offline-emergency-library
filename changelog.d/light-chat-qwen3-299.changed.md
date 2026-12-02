@@ -5,4 +5,4 @@
   Q&A reader stays on Llama 3.2 3B, so every drive now has both (core about 8.6 GB, was 6.3).
   The light chat needs about 6 GB RAM; the guide shows how to run the 3B model on a 4 GB machine.
   Part of #299.
-  _[@boostedchaos](https://github.com/boostedchaos) - PR #TBD._
+  _[@boostedchaos](https://github.com/boostedchaos) - PR #315._
