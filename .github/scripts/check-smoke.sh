@@ -43,7 +43,7 @@ sed -n '/^AO="\$ROOT\/AI-Offline"/,/^# =* documentation/p' get-offline-library.s
 sed -n '/^# CHECK-DRIVE scripts/,/^chmod +x "[$]ROOT\/CHECK-DRIVE.sh"/p' get-offline-library.sh > "$T/checkdrive.sh"; need "$T/checkdrive.sh" 5
 sed -n '/^# =* drive check (#28)/,/^# =* self-check/p' get-offline-library.sh > "$T/sums.sh"; need "$T/sums.sh" 10
 sed -n '/^# Big-file downloader/,/^# Size of a remote file/p' get-offline-library.sh > "$T/fetch.sh"; need "$T/fetch.sh" 30
-grep -q '^fetch(){' "$T/fetch.sh" && grep -q 'aria2c ' "$T/fetch.sh" || die "downloader section: fetch() with its aria2c line was not found. Was it renamed?"
+grep -q '^fetch(){' "$T/fetch.sh" && grep -q 'aria2c ' "$T/fetch.sh" && tail -n 1 "$T/fetch.sh" | grep -q '^# Size of a remote file' || die "downloader section: fetch() with its aria2c line was not found. Was it renamed?"
 
 # ---- the installer's helpers: its real downloader; log and a token for the GitHub API replaced ----
 SMOKE_ASSETS="$ASSET"
@@ -57,13 +57,18 @@ curl(){
 . "$T/fetch.sh"
 if [ "$USE_ARIA" = 1 ]; then echo "== downloader: aria2 ($(aria2c --version 2>/dev/null | head -n 1))"; else echo "== downloader: curl"; fi
 [ "$USE_ARIA" = 1 ] || [ "${OEL_REQUIRE_ARIA:-0}" != 1 ] || die "OEL_REQUIRE_ARIA=1, but the installer did not pick aria2 (aria2c not found, or NO_ARIA=1)"
+# aria2c, counted (defined after the installer picked its downloader, so the pick still looks for
+# the real program): with aria2 in use, each engine run must call it.
+aria2c(){ echo x >> "$T/aria2c.calls"; command aria2c "$@"; }
 # run_engine NAME: the installer's engine section. Its output is kept, so that an aria2 download
 # that failed and was saved by the curl fallback shows up as a failure.
 run_engine(){
+  : > "$T/aria2c.calls"
   ( HAVE_TAR=1; HAVE_UNZIP=1; . "$T/engine.sh" ) > "$T/$1.out" 2>&1; rc=$?
   cat "$T/$1.out"
   [ "$rc" = 0 ] || die "the installer's engine section stopped with an error"
   if [ "$USE_ARIA" = 1 ] && grep -q 'falling back to curl' "$T/$1.out"; then die "aria2 failed and the installer fell back to curl (see above)"; fi
+  if [ "$USE_ARIA" = 1 ] && [ ! -s "$T/aria2c.calls" ]; then die "aria2 is in use, but the installer's downloader never called aria2c"; fi
 }
 
 ORIG="$T/oel-smoke-original"; ROOT="$ORIG/OfflineLibrary"

@@ -55,8 +55,14 @@ $NoAria = ($env:NO_ARIA -eq '1')
 . ([scriptblock]::Create($download))
 if($UseAria){ Write-Host "== downloader: aria2 ($(aria2c --version 2>$null | Select-Object -First 1))" } else { Write-Host '== downloader: curl' }
 if(-not $UseAria -and $env:OEL_REQUIRE_ARIA -eq '1'){ Fail 'OEL_REQUIRE_ARIA=1, but the installer did not pick aria2 (aria2c not found, or NO_ARIA=1)' }
+# aria2c, counted (defined after the installer picked its downloader, so the pick still looks for
+# the real program): with aria2 in use, each engine run must call it.
+$ariaExe = (Get-Command aria2c -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+$ariaCalls = 0
+function aria2c { $script:ariaCalls++; & $ariaExe @args }
 function Assert-NoFallback($step){
   if($UseAria -and ($logLines | Where-Object { $_ -like '*falling back to curl*' })){ Fail "aria2 failed and the installer fell back to curl ($step, see above)" }
+  if($UseAria -and $ariaCalls -lt 1){ Fail "aria2 is in use, but the installer's Fetch never called aria2c ($step)" }
 }
 
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('oel-smoke-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -84,7 +90,7 @@ try {
   Write-Host "  ok: $((Get-Item $archive).Length) bytes, same file"
 
   Write-Host '== a re-run of the engine section keeps the finished archive (re-running the installer)'
-  $before = (Get-FileHash $archive -Algorithm SHA256).Hash; $logLines.Clear()
+  $before = (Get-FileHash $archive -Algorithm SHA256).Hash; $logLines.Clear(); $ariaCalls = 0
   . ([scriptblock]::Create($engine))
   Assert-NoFallback 're-run of the engine section'
   $tag2 = (Get-Content (Join-Path $e 'BUILD.txt') -TotalCount 1).Trim()
