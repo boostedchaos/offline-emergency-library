@@ -9,6 +9,10 @@
 # Run it with Windows PowerShell 5.1 (what most Windows users have, and what CI uses).
 # CHECK-DRIVE.bat started from PowerShell 7 (it clears the PSModulePath PowerShell 7 passes
 # down) is covered by check-pwsh7-bat.ps1 (#117).
+# The engine comes through the installer's own downloader (Fetch: aria2 when present, else curl
+# with its retries and resume), then once more through its curl path, and the engine section runs
+# a second time on the finished drive, as a re-run of the installer does (#117). aria2c is used
+# when present (OEL_REQUIRE_ARIA=1 makes it required, as CI does; NO_ARIA=1 turns it off).
 # Set GITHUB_TOKEN to avoid the API rate limit. Used by CI (smoke job).
 $ErrorActionPreference = 'Continue'   # same as the installer
 $ProgressPreference = 'SilentlyContinue'
@@ -31,20 +35,28 @@ $engine    = Section '# =+ 1\. AI engine' '# =+ 2\. AI models'
 $launchers = Section 'function WriteBat' '# =+ documentation'
 $checkDrv  = Section '# CHECK-DRIVE scripts' "Log '=== Building README\.html"
 $sums      = Section '# =+ drive check \(#28\)' '# =+ self-check'
+$download  = Section '# Use aria2 \(multi-connection' 'function UA\(\)'
+if($download -notmatch '(?m)^function Fetch\(' -or $download -notmatch 'aria2c '){ Fail 'downloader section: Fetch with its aria2c line was not found. Was it renamed?' }
 # Download only this computer's engine: the build is still picked using all 8 files.
 $loop = '(\$e = Join-Path \$Root ''AI-Offline\\engine''\s+foreach\(\$x in )\$LlamaAssets\.Keys(\)\{)'
 if([regex]::Matches($engine, $loop).Count -ne 1){ Fail 'engine section: the download loop was not found. Was it renamed?' }
 $engine = [regex]::Replace($engine, $loop, '$1$SmokeAssets$2')
 
-# ---- the installer's helpers, replaced: Log, a plain downloader, and a token for the GitHub API ----
-function Log($m){ Write-Host "  $m" }
-function Fetch($url, $out){
-  curl.exe -fL --retry 5 --retry-delay 5 -sS -o $out $url
-  if($LASTEXITCODE -ne 0 -or -not (Test-Path $out -PathType Leaf) -or (Get-Item $out).Length -eq 0){ Fail "download failed: $url" }
-}
+# ---- the installer's helpers: its real downloader; Log and a token for the GitHub API replaced ----
+# Log keeps each line, so that an aria2 download that failed and was saved by the curl fallback
+# shows up as a failure.
+$logLines = New-Object System.Collections.Generic.List[string]
+function Log($m){ Write-Host "  $m"; $script:logLines.Add([string]$m) }
 function Invoke-RestMethod { param($Uri, $Headers = @{})
   if($env:GITHUB_TOKEN -and $Uri -like 'https://api.github.com/*'){ $Headers = @{} + $Headers; $Headers['Authorization'] = "Bearer $env:GITHUB_TOKEN" }
   Microsoft.PowerShell.Utility\Invoke-RestMethod -Uri $Uri -Headers $Headers
+}
+$NoAria = ($env:NO_ARIA -eq '1')
+. ([scriptblock]::Create($download))
+if($UseAria){ Write-Host "== downloader: aria2 ($(aria2c --version 2>$null | Select-Object -First 1))" } else { Write-Host '== downloader: curl' }
+if(-not $UseAria -and $env:OEL_REQUIRE_ARIA -eq '1'){ Fail 'OEL_REQUIRE_ARIA=1, but the installer did not pick aria2 (aria2c not found, or NO_ARIA=1)' }
+function Assert-NoFallback($step){
+  if($UseAria -and ($logLines | Where-Object { $_ -like '*falling back to curl*' })){ Fail "aria2 failed and the installer fell back to curl ($step, see above)" }
 }
 
 $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ('oel-smoke-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -54,10 +66,36 @@ try {
   $SmokeAssets = @($Asset); $Lite = $true; $Translate = $false; $scriptDir = $repo
   Write-Host "== build the drive at $Root (engine for $WantDir only)"
   . ([scriptblock]::Create($engine))
+  Assert-NoFallback 'engine section'
   $e = Join-Path $Root 'AI-Offline\engine'
   if(-not (Test-Path (Join-Path $e 'BUILD.txt'))){ Fail 'no llama.cpp build was picked: none of the recent releases has the files for all 8 platforms (see the engine: line above)' }
   $tag = (Get-Content (Join-Path $e 'BUILD.txt') -TotalCount 1).Trim()
   if(-not (Get-ChildItem -LiteralPath (Join-Path $e $WantDir) -Recurse -File -Filter 'llama-cli.exe' -ErrorAction SilentlyContinue)){ Fail "build $tag has no llama-cli.exe in engine\$WantDir" }
+  $archive = Join-Path $e "$tag-$Asset"
+  if(-not (Test-Path $archive -PathType Leaf)){ Fail "the engine archive $tag-$Asset is not in engine\" }
+
+  Write-Host "== the installer's curl path (no aria2) downloads the same engine file"
+  # The installer's URL for this file, written down here like $Asset.
+  $copy = Join-Path $tmp 'curl-copy'; $wasAria = $UseAria; $UseAria = $false
+  Fetch "https://github.com/ggml-org/llama.cpp/releases/download/$tag/llama-$tag-bin-$Asset" $copy
+  $UseAria = $wasAria
+  if((Get-FileHash $copy -Algorithm SHA256).Hash -ne (Get-FileHash $archive -Algorithm SHA256).Hash){ Fail "the curl copy differs from the engine archive ($((Get-Item $copy).Length) vs $((Get-Item $archive).Length) bytes)" }
+  Remove-Item $copy -Force
+  Write-Host "  ok: $((Get-Item $archive).Length) bytes, same file"
+
+  Write-Host '== a re-run of the engine section keeps the finished archive (re-running the installer)'
+  $before = (Get-FileHash $archive -Algorithm SHA256).Hash; $logLines.Clear()
+  . ([scriptblock]::Create($engine))
+  Assert-NoFallback 're-run of the engine section'
+  $tag2 = (Get-Content (Join-Path $e 'BUILD.txt') -TotalCount 1).Trim()
+  if($tag2 -ne $tag){
+    Write-Host '  skipped: llama.cpp published a new build during this test, so the re-run downloaded that one'
+    $tag = $tag2   # the launchers below run this build now
+  } else {
+    if((Get-FileHash $archive -Algorithm SHA256).Hash -ne $before){ Fail "the re-run changed the finished engine archive $tag-$Asset" }
+    if(-not (Get-ChildItem -LiteralPath (Join-Path $e $WantDir) -Recurse -File -Filter 'llama-cli.exe' -ErrorAction SilentlyContinue)){ Fail "after the re-run, engine\$WantDir has no llama-cli.exe" }
+    Write-Host "  ok: archive unchanged, engine\$WantDir unpacked again"
+  }
   . ([scriptblock]::Create($launchers))
   if(Get-ChildItem (Join-Path $Root 'AI-Offline') -Filter '*translat*'){ Fail 'translator files were written without -Translate' }
   # Exercise the real opt-in generator too; derive the model and prompt from production.

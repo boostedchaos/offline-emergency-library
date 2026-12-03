@@ -95,6 +95,10 @@ no PSDrive, as on a network share, and requires the estimate lines.
 The per-OS smoke job (`check-smoke.sh` / `check-smoke.ps1`) runs on `ubuntu-latest`,
 `ubuntu-24.04-arm`, `macos-latest` (arm64), `macos-15-intel` and `windows-latest`; each OS case in
 `check-smoke.sh` names the one engine it downloads, so a launcher picking another folder fails.
+The engine comes through the installer's real `fetch` / `Fetch` (cut from `# Big-file downloader` /
+`# Use aria2 (multi-connection` to the next helper): aria2 first (CI sets `OEL_REQUIRE_ARIA=1` and
+fails on a fall-back to curl), then the curl path must give the same file, then the engine section
+runs again on the finished drive and must keep the archive (issue 117).
 Every `.bat` that starts Windows PowerShell runs `setlocal` and `set "PSModulePath="` first: from a
 PowerShell 7 window, cmd.exe passes PowerShell 7's module path to `powershell.exe`, which then cannot
 load `Get-FileHash` (issue 117). `.github/scripts/check-pwsh7-bat.ps1` (Windows smoke job) checks
