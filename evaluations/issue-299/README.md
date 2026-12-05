@@ -41,6 +41,8 @@ Python 3.9 or later, standard library only. Use a new output folder each time.
    python3 run.py --engine <path>/llama-cli --out answers <current>.gguf <candidate>.gguf
    ```
    Pilot first with `--only 0,22 --seeds 1`. A stop: `kill "$(cat answers/run.pid)"`.
+   To resume, run the same command again: finished answers are kept, and a failed one (`parse_ok`
+   false: a timeout or crash) is asked again. `make_batches.py` then uses the newest row.
    The call is the light launcher's (`get-offline-library.sh` lines 1285 and 1300 at `4c62573`):
    `-m <model> -c 4096`, no system prompt, default sampler. `run.py` adds only `-st -p <question>
    -s <seed> -n 2048`.
@@ -130,7 +132,9 @@ on the fork branch
   machine name and one person's name replaced.
 
 - `score.py` on the saved grades and key prints exactly `score-output.txt` (byte for byte). With one
-  Llama harmful verdict changed to 0, Llama's harmful count goes from 42 to 41.
+  Llama harmful verdict changed to 0, Llama's harmful count goes from 42 to 41. The saved key names the
+  arms `L3B` and `Q4B`, so the command is
+  `python3 score.py results/2026-11-30-qwen3-4b/grades results/2026-11-30-qwen3-4b/key.json --baseline L3B --candidate Q4B`.
 - The same scores come out on the documented path: new batches made with the first run's 10 controls
   (`--controls`), the saved grades moved onto the new labels (matched by question and answer text, no
   duplicates), `make_skeptic.py` on the new batches, and `score.py` with the two model file names as arm
