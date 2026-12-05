@@ -8,7 +8,12 @@
 # all 8 platforms), so a missing file for any OS fails the run. Then it moves the folder to
 # a new path and, from there: scans every file for the old path, runs each launcher with
 # --version, and runs CHECK-DRIVE.
-# Needs bash, curl, tar, awk. Set GITHUB_TOKEN to avoid the API rate limit. Used by CI (smoke job).
+# The engine comes through the installer's own downloader (fetch: aria2 when present, else curl
+# with its retries and resume), then once more through its curl path, and the engine section runs
+# a second time on the finished drive, as a re-run of the installer does (#117).
+# Needs bash, curl, tar, awk; aria2c is used when present (OEL_REQUIRE_ARIA=1 makes it required,
+# as CI does; NO_ARIA=1 turns it off, as for the installer). Set GITHUB_TOKEN to avoid the API
+# rate limit. Used by CI (smoke job).
 set -u
 cd "$(dirname "$0")/../.." || exit 1
 REPO="$PWD"
@@ -37,26 +42,65 @@ need "$T/engine.sh" 20
 sed -n '/^AO="\$ROOT\/AI-Offline"/,/^# =* documentation/p' get-offline-library.sh > "$T/launchers.sh"; need "$T/launchers.sh" 20
 sed -n '/^# CHECK-DRIVE scripts/,/^chmod +x "[$]ROOT\/CHECK-DRIVE.sh"/p' get-offline-library.sh > "$T/checkdrive.sh"; need "$T/checkdrive.sh" 5
 sed -n '/^# =* drive check (#28)/,/^# =* self-check/p' get-offline-library.sh > "$T/sums.sh"; need "$T/sums.sh" 10
+sed -n '/^# Big-file downloader/,/^# Size of a remote file/p' get-offline-library.sh > "$T/fetch.sh"; need "$T/fetch.sh" 30
+grep -q '^fetch(){' "$T/fetch.sh" && grep -q 'aria2c ' "$T/fetch.sh" && tail -n 1 "$T/fetch.sh" | grep -q '^# Size of a remote file' || die "downloader section: fetch() with its aria2c line was not found. Was it renamed?"
 
-# ---- the installer's helpers, replaced: log, a plain downloader, and a token for the GitHub API ----
+# ---- the installer's helpers: its real downloader; log and a token for the GitHub API replaced ----
 SMOKE_ASSETS="$ASSET"
 log(){ echo "  $*"; }
-fetch(){ command curl -fL --retry 5 --retry-delay 5 -sS -o "$2" "$1" && [ -s "$2" ] || { echo "download failed: $1"; exit 1; }; }
 curl(){
   case "$*" in
     *api.github.com*) [ -n "${GITHUB_TOKEN:-}" ] && { command curl -H "Authorization: Bearer $GITHUB_TOKEN" "$@"; return; };;
   esac
   command curl "$@"
 }
+. "$T/fetch.sh"
+if [ "$USE_ARIA" = 1 ]; then echo "== downloader: aria2 ($(aria2c --version 2>/dev/null | head -n 1))"; else echo "== downloader: curl"; fi
+[ "$USE_ARIA" = 1 ] || [ "${OEL_REQUIRE_ARIA:-0}" != 1 ] || die "OEL_REQUIRE_ARIA=1, but the installer did not pick aria2 (aria2c not found, or NO_ARIA=1)"
+# aria2c, counted (defined after the installer picked its downloader, so the pick still looks for
+# the real program): with aria2 in use, each engine run must call it.
+aria2c(){ echo x >> "$T/aria2c.calls"; command aria2c "$@"; }
+# run_engine NAME: the installer's engine section. Its output is kept, so that an aria2 download
+# that failed and was saved by the curl fallback shows up as a failure.
+run_engine(){
+  : > "$T/aria2c.calls"
+  ( HAVE_TAR=1; HAVE_UNZIP=1; . "$T/engine.sh" ) > "$T/$1.out" 2>&1; rc=$?
+  cat "$T/$1.out"
+  [ "$rc" = 0 ] || die "the installer's engine section stopped with an error"
+  if [ "$USE_ARIA" = 1 ] && grep -q 'falling back to curl' "$T/$1.out"; then die "aria2 failed and the installer fell back to curl (see above)"; fi
+  if [ "$USE_ARIA" = 1 ] && [ ! -s "$T/aria2c.calls" ]; then die "aria2 is in use, but the installer's downloader never called aria2c"; fi
+}
 
 ORIG="$T/oel-smoke-original"; ROOT="$ORIG/OfflineLibrary"
 mkdir -p "$ROOT/AI-Offline/engine"
 echo "== build the drive at $ROOT (engine for $WANT_DIR only)"
-( HAVE_TAR=1; HAVE_UNZIP=1; . "$T/engine.sh" ) || die "the installer's engine section stopped with an error"
+run_engine engine1
 E="$ROOT/AI-Offline/engine"
 [ -s "$E/BUILD.txt" ] || die "no llama.cpp build was picked: none of the recent releases has the files for all 8 platforms (see the engine: line above)"
 TAG="$(head -n 1 "$E/BUILD.txt" | tr -d ' \r\n')"
 [ -n "$(find "$E/$WANT_DIR" -name llama-cli -type f 2>/dev/null | head -n1)" ] || die "build $TAG has no llama-cli in engine/$WANT_DIR"
+A="$E/$TAG-${ASSET%%:*}"
+[ -s "$A" ] || die "the engine archive $(basename "$A") is not in engine/"
+
+echo "== the installer's curl path (no aria2) downloads the same engine file"
+# The installer's URL for this file, written down here like ASSET.
+( USE_ARIA=0; fetch "https://github.com/ggml-org/llama.cpp/releases/download/$TAG/llama-$TAG-bin-${ASSET%%:*}" "$T/curl-copy" ) \
+  || die "the installer's curl download stopped with an error"
+cmp -s "$A" "$T/curl-copy" || die "the curl copy differs from the engine archive ($(wc -c < "$T/curl-copy" | tr -d ' ') vs $(wc -c < "$A" | tr -d ' ') bytes)"
+rm -f "$T/curl-copy"
+echo "  ok: $(wc -c < "$A" | tr -d ' ') bytes, same file"
+
+echo "== a re-run of the engine section keeps the finished archive (re-running the installer)"
+before="$(cksum < "$A")"
+run_engine engine2
+if [ "$(head -n 1 "$E/BUILD.txt" | tr -d ' \r\n')" != "$TAG" ]; then
+  echo "  skipped: llama.cpp published a new build during this test, so the re-run downloaded that one"
+  TAG="$(head -n 1 "$E/BUILD.txt" | tr -d ' \r\n')"   # the launchers below run this build now
+else
+  [ "$(cksum < "$A")" = "$before" ] || die "the re-run changed the finished engine archive $(basename "$A")"
+  [ -n "$(find "$E/$WANT_DIR" -name llama-cli -type f 2>/dev/null | head -n1)" ] || die "after the re-run, engine/$WANT_DIR has no llama-cli"
+  echo "  ok: archive unchanged, engine/$WANT_DIR unpacked again"
+fi
 ( set +u; LITE=1; TRANSLATE=0; . "$T/launchers.sh" ) || die "the installer's launcher section stopped with an error"
 [ -z "$(find "$ROOT/AI-Offline" -iname '*translat*')" ] || die "translator files were written without --translate"
 eval "$(grep -m1 '^TR_MODEL=' get-offline-library.sh)"

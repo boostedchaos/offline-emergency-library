@@ -58,9 +58,9 @@ _Last verified: 2026-11-12_
 - In progress: the front-end direction beyond the HTML picker — desktop app, then phone
   (issues 66, 84, 139); more public-domain manuals, licenses first (issues 130, 78); and the
   outstanding test rounds for the OffRoad viewer and reader on Linux x64/arm64 (issues 108, 159).
-  The CI smoke test covers Linux x64 and arm64, macOS arm64 and Intel, and Windows x64; still
-  open in issue 117: the Vulkan/GPU launchers (need a GPU, only the static engine-folder check
-  reaches them) and the installers' own `fetch`/`Fetch` downloader in the smoke test.
+  The CI smoke test covers Linux x64 and arm64, macOS arm64 and Intel, and Windows x64, and
+  downloads the engine with the installers' own `fetch`/`Fetch`; still open in issue 117: the
+  Vulkan/GPU launchers (need a GPU, only the static engine-folder check reaches them).
 - Known gaps: the `Publish picker site` GitHub Pages workflow is manual-dispatch only — Pages
   was never enabled and its workflow token cannot create the site, so the live host is Fly, not
   Pages (issue 252, #259); on Windows 10 before 1803 (no `tar.exe`) zips still unpack with
@@ -95,6 +95,10 @@ no PSDrive, as on a network share, and requires the estimate lines.
 The per-OS smoke job (`check-smoke.sh` / `check-smoke.ps1`) runs on `ubuntu-latest`,
 `ubuntu-24.04-arm`, `macos-latest` (arm64), `macos-15-intel` and `windows-latest`; each OS case in
 `check-smoke.sh` names the one engine it downloads, so a launcher picking another folder fails.
+The engine comes through the installer's real `fetch` / `Fetch` (cut from `# Big-file downloader` /
+`# Use aria2 (multi-connection` to the next helper): aria2 first (CI sets `OEL_REQUIRE_ARIA=1` and
+fails on a fall-back to curl), then the curl path must give the same file, then the engine section
+runs again on the finished drive and must keep the archive (issue 117).
 Every `.bat` that starts Windows PowerShell runs `setlocal` and `set "PSModulePath="` first: from a
 PowerShell 7 window, cmd.exe passes PowerShell 7's module path to `powershell.exe`, which then cannot
 load `Get-FileHash` (issue 117). `.github/scripts/check-pwsh7-bat.ps1` (Windows smoke job) checks
