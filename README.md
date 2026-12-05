@@ -18,7 +18,7 @@ works with **no internet**.
 ## Start here
 
 You need a computer with internet and a drive with **128 GB or more free** (an external SSD
-is best). The download is about 85 GB and can take several hours.
+is best). The download is about 87 GB and can take several hours.
 
 **Windows**
 1. [Download this project as a ZIP](https://github.com/elhajahmadj/offline-emergency-library/archive/refs/heads/main.zip),
@@ -104,7 +104,7 @@ Smaller drive, another country's maps, or extra content? See
 
 | Component | What it is | Size (approx) | Needs to run |
 |---|---|---|---|
-| **Offline AI chat** | 3 local AI models (Llama 3.2 3B, Llama 3.1 8B, Qwen2.5 7B) + CPU & GPU engines (llama.cpp) | ~11 GB | CPU only (GPU optional) |
+| **Offline AI chat** | 3 local chat models (Qwen3 4B, Llama 3.1 8B, Qwen2.5 7B), the Llama 3.2 3B model the manual reader uses, + CPU & GPU engines (llama.cpp) | ~13 GB | CPU only (GPU optional) |
 | **Offline doc-Q&A** | GPT4All — ask an AI questions about your PDFs, with citations | ~0.7 GB | CPU, one-time install |
 | **Wikipedia** | Full English Wikipedia (all articles, no images) — Kiwix-readable | ~49 GB | Kiwix |
 | **Browser maps** *(opt-in)* | US street maps that open in **any web browser** (Project NOMAD / Protomaps + MapLibre viewer + Caddy), `-BrowserMaps` / `--browser-maps` | US ≈16.5 GB (one state: less) | **Any computer** with a browser |
@@ -118,7 +118,7 @@ Smaller drive, another country's maps, or extra content? See
 | **Food growing** | *Productive Vegetable Growing* (Lloyd, 1918), *Productive Poultry Husbandry* (Lewis, 1913), *Langstroth on the Hive and the Honey-Bee* (1904), plus livestock-health references *Special Report on Diseases of Cattle* (USDA, 1923), *Special Report on Diseases of the Horse* (USDA, 1907) and *Poultry Diseases* (Wortley, 1919) (public domain) | ~150 MB | Browser (PDF) |
 | **Natural medicine** | *King's American Dispensatory* (Felter & Lloyd) + Culpeper's *Complete Herbal* (public domain) — historical herbal/medicinal-plant references, **not** current medical advice (see [medical guide](docs/Medical-READ-ME-FIRST.md)) | ~175 MB | Browser (PDF) |
 | **Education** *(opt-in)* | Khan Academy archive (one file, all videos) **or** Kolibri app (pick subjects/low-res) | KA ZIM ~168 GB; Kolibri = your choice | Kiwix / Kolibri app |
-| **Offline translator** *(opt-in)* | Two-way text translator for talking with someone who speaks another language; a small multilingual AI model (Qwen3 4B, Apache 2.0) on the bundled llama.cpp engine, `-Translate` / `--translate`. Good for widely spoken languages, weak or unusable for some others ([guide](docs/HOW-TO-TRANSLATE.md)) | ~2.5 GB | CPU, ~6 GB RAM |
+| **Offline translator** *(opt-in)* | Two-way text translator for talking with someone who speaks another language; the light chat's Qwen3 4B model (Apache 2.0) with an interpreter prompt, on the bundled llama.cpp engine, `-Translate` / `--translate`. Good for widely spoken languages, weak or unusable for some others ([guide](docs/HOW-TO-TRANSLATE.md)) | no extra download | CPU, ~6 GB RAM |
 | **Extra archives** *(opt-in)* | Wikivoyage travel guide + Wikibooks open textbooks (English, with images), `-ExtraZims` / `--extra-zims` | ~5.8 GB | Kiwix |
 | **Health topics** *(opt-in)* | MedlinePlus plain-language health topic summaries (US National Library of Medicine, public domain), English + Spanish, one searchable page for any browser, `-MedlinePlus` / `--medlineplus`; see the [medical guide](docs/Medical-READ-ME-FIRST.md) | ~30 MB | Any browser |
 | **Army manuals** | US Army field/technical manuals, public domain except two ⸸ (survival, first aid, field hygiene & sanitation, hand tools, carpentry, concrete & masonry, water supply & purification, auto mechanics, rigging, field cooking, desert operations, map reading & land navigation, cold weather) | ~0.3 GB | Any browser (PDF) |
@@ -130,7 +130,7 @@ Smaller drive, another country's maps, or extra content? See
 | **Radio guide** | How ham/CB/shortwave/GMRS radio works + emergency comms | tiny | Any browser |
 | **Kiwix reader** | Portable app to read all `.zim` archives (no install) | ~0.15 GB | — |
 | **Phone apps** | Bundled Android APKs (Kiwix + OsmAnd) to port the library to a phone offline | ~0.4 GB | sideload on Android |
-| **Total** | | **≈ 85 GB** | |
+| **Total** | | **≈ 87 GB** | |
 
 Everything is **free and legally redistributable** — open-weight AI models, openly-licensed
 Kiwix archives and guides, and public-domain US-government manuals. **No piracy.**
@@ -139,7 +139,7 @@ Kiwix archives and guides, and public-domain US-government manuals. **No piracy.
 
 ## 📦 Storage requirements — what kind of drive do I need?
 
-The full library is **~85 GB**. Always leave headroom (for the AI's temp files, GPT4All
+The full library is **~87 GB**. Always leave headroom (for the AI's temp files, GPT4All
 install, and future updates), so plan for more than 100 GB.
 
 Before the first download, the installer prints a size estimate for the options you chose
@@ -155,9 +155,9 @@ will not fit.
 | **Internal HDD/SSD** | Perfect if you're keeping it on a PC. |
 
 > **Tip:** Wikipedia (~49 GB) and US maps (~17 GB) are the big pieces. `-SkipModels` drops
-> only the 8B and 7B AI models (~9 GB; the small 3B model stays), so the library is still
-> ~77 GB. `-SkipWikipedia -SkipMaps` leaves the AI and all manuals in ~20 GB; add
-> `-SkipModels` too for ~11 GB. The installer prints the estimate for your choices first.
+> only the 8B and 7B AI models (~9 GB; the small 4B chat and 3B reader models stay), so the library is still
+> ~80 GB. `-SkipWikipedia -SkipMaps` leaves the AI and all manuals in ~22 GB; add
+> `-SkipModels` too for ~13 GB. The installer prints the estimate for your choices first.
 >
 > **Adding Khan Academy?** It's **opt-in** and **~168 GB with videos** — budget for a
 > **256 GB+** (ideally 512 GB) drive if you include `-Education`.
@@ -178,7 +178,7 @@ and lower-power ways to read the library.
   downloads (big win on the large files). Falls back to `curl` if it's absent or you pass
   `-NoAria`/`--no-aria`.
 
-Downloading ~85 GB can take several hours.
+Downloading ~87 GB can take several hours.
 
 **To use it afterward (offline):**
 
@@ -186,7 +186,8 @@ Downloading ~85 GB can take several hours.
 |---|---|
 | Read PDFs, HTML guides, Wikipedia, maps | **Any computer** with a web browser. Even an old/weak PC. |
 | Read `.zim` archives | **Kiwix** — bundled portable on Windows & Linux; on macOS install Kiwix (App Store/kiwix.org). |
-| **Offline AI — small model (3B)** | Any 64-bit PC, **~4 GB RAM**. Works on CPU; no graphics card needed. |
+| **Offline AI — small model (Qwen3 4B)** | Any 64-bit PC, **~6 GB RAM** (4.6 GiB peak in a CPU test). Works on CPU; no graphics card needed. |
+| **Ask the manuals reader (Llama 3.2 3B)** | Any 64-bit PC, **~4 GB RAM**. CPU only. |
 | **Offline AI — big model (8B)** | **~8 GB RAM** recommended. No graphics card needed. |
 | **Offline AI — GPU model (Qwen 7B)** | A graphics card with **~6 GB VRAM** (NVIDIA/AMD/Intel) for a big speed boost. Optional. |
 | **Offline translator** *(opt-in)* | 64-bit PC, **~6 GB RAM** (about 4.8 GB in use while it runs). CPU only. |
@@ -264,10 +265,10 @@ and it continues where it left off.
 Before prompting for a destination or starting downloads, the installers show
 the selected map region and flags to choose a smaller area or skip maps.
 
-Use `-Lite` (PowerShell) or `--lite` (Bash) to get the **3B AI model**, AI engines,
+Use `-Lite` (PowerShell) or `--lite` (Bash) to get the **small 4B chat model** (and the 3B reader model), AI engines,
 medical and survival archives, PDF manuals, Kiwix reader, phone apps and regional
 maps. It skips full Wikipedia, the 8B/7B models, GPT4All, iFixit and Appropedia.
-Only the 3B chat and web-UI launchers are written on a fresh lite install.
+Only the light chat and web-UI launchers are written on a fresh lite install.
 
 Lite still includes the **Ask the manuals** reader (`AI-Offline\Manual-QA\`): it searches
 downloaded manual text, shows the passages behind an answer, and links each one to the
@@ -453,7 +454,7 @@ None of them are needed for a normal install.
 
 | Flag | Effect |
 |---|---|
-| `-Lite` / `--lite` | Quick start: 3B AI + medical/survival references + regional maps; omit Wikipedia, larger models, GPT4All, iFixit and Appropedia (see size note above) |
+| `-Lite` / `--lite` | Quick start: small 4B AI chat + medical/survival references + regional maps; omit Wikipedia, larger models, GPT4All, iFixit and Appropedia (see size note above) |
 | `-Region <name>` / `--region <name>` | Choose map region (default `US`); country, continent, sub-region, or `world` |
 | `-ListRegions` / `--list-regions [filter]` | List available map regions, then exit (no download) |
 | `-Education` / `--education` | **Add Khan Academy** archive (Kiwix ZIM, ~168 GB with videos) — off by default |
@@ -461,11 +462,11 @@ None of them are needed for a normal install.
 | `-BrowserMaps` / `--browser-maps` | **Add street maps for any web browser** (US states, ~16.5 GB for all, on top of ~17.8 GB of OsmAnd maps, so ~34 GB of maps in total; follows `-Region`) — off by default |
 | `-Kolibri` / `--kolibri` | **Add the Kolibri learning app** (pick subjects + low-res in-app; tens of GB) — off by default |
 | `-ExtraZims` / `--extra-zims` | **Add Wikivoyage + Wikibooks** (Kiwix ZIM, ~5.8 GB; CC BY-SA) into `Extra-Archives\` — off by default. WikiHow is not on download.kiwix.org today, so it is not included |
-| `-Translate` / `--translate` | **Add an offline translator** (Qwen3 4B model, ~2.5 GB; Apache 2.0) with `TRANSLATE.bat` / `translate.sh` in `AI-Offline\` - off by default. Uses the bundled AI engine, so nothing else is installed. See [HOW-TO-TRANSLATE](docs/HOW-TO-TRANSLATE.md) for which languages work |
+| `-Translate` / `--translate` | **Add an offline translator** (runs the light chat's Qwen3 4B model, so no extra download; Apache 2.0) with `TRANSLATE.bat` / `translate.sh` in `AI-Offline\` - off by default. Uses the bundled AI engine, so nothing else is installed. See [HOW-TO-TRANSLATE](docs/HOW-TO-TRANSLATE.md) for which languages work |
 | `-MedlinePlus` / `--medlineplus` | **Add MedlinePlus health topics** (~30 MB; public domain) as one offline page, `Medical\MedlinePlus\MedlinePlus-Health-Topics.html` - off by default. Summaries only: the copyrighted encyclopedia and drug pages are not included |
 | `-SkipWikipedia` / `--skip-wikipedia` | Don't download the Wikipedia dump (~49 GB saved) |
 | `-SkipMaps` / `--skip-maps` | Don't download the maps (~17 GB saved for US) |
-| `-SkipModels` / `--skip-models` | Skip the large 8B/7B AI models, keep the small 3B (~9 GB saved) |
+| `-SkipModels` / `--skip-models` | Skip the large 8B/7B AI models, keep the small 4B chat and 3B reader models (~9 GB saved) |
 | `-Only <piece>[,<piece>]` / `--only <piece>[,<piece>]` | **Add just these pieces to a drive you already made** (see below). Pieces: `translate`, `medlineplus`, `extra-zims`, `browser-maps`, `education`, `kolibri`, `wikipedia`. Cannot be combined with `-Lite`, the `-Skip` options or the piece switches above |
 | `-Selection <file>` / `--select <file>` | **Fresh install of just the pieces named in a selection file** (see below). Cannot be combined with `-Only`, `-Lite`, the `-Skip` options, `-Region` or the piece switches |
 | `-CheckSelection` / `--check-selection` | With `-Selection` / `--select`: show what the file would install, then stop (nothing is created or downloaded) |
@@ -584,7 +585,7 @@ each source is downloaded from is in [Trust & verification](#-trust--verificatio
 | Source | License | Commercial reuse? |
 |---|---|---|
 | Offline AI models — Llama 3.2 3B, Llama 3.1 8B | [Llama 3.2](https://www.llama.com/llama3_2/license/) / [Llama 3.1](https://www.llama.com/llama3_1/license/) Community License | Yes, under the license terms (incl. the >700M-MAU clause). Distributing a copy — not only selling — requires a "Built with Llama" notice and the Meta `Notice` text ⁂ |
-| Offline AI model — Qwen2.5 7B, and translator Qwen3 4B | Apache-2.0 | Yes |
+| Offline AI models — Qwen2.5 7B, and Qwen3 4B (light chat, web UI, translator) | Apache-2.0 | Yes |
 | AI engine (llama.cpp), GPT4All, Kolibri app, project-nomad-maps repo | MIT (project-nomad-maps also ships fonts under [SIL OFL](https://openfontlicense.org/)) | Yes |
 | MapLibre GL JS, pmtiles.js | BSD-3-Clause | Yes |
 | Caddy web server | Apache-2.0 | Yes |

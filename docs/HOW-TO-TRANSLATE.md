@@ -2,8 +2,8 @@
 
 The translator turns what one person types into the other person's language, and back.
 It runs **entirely on this computer**: nothing is sent anywhere and no internet is needed.
-It uses the same AI engine as the rest of `AI-Offline\` with a small multilingual model
-(Qwen3 4B, about 2.5 GB).
+It uses the same AI engine as the rest of `AI-Offline\` with the light chat's model
+(Qwen3 4B), so it adds no download.
 
 > Added only if you ran the installer with `-Translate` / `--translate`. If you see
 > `TRANSLATE-BROWSER.bat` and `translate-browser.sh` in `AI-Offline\`, you're set. To add it later, run the
@@ -103,8 +103,10 @@ rough guide:
 | **Rough into English, mostly wrong from English** | Swahili |
 | **Do not rely on it** - mostly wrong | Somali, Amharic |
 
-For Swahili, the 3B chat (`CHAT-3B-light`) did better in testing. Ask it to translate one
-sentence at a time.
+For Swahili, Llama 3.2 3B did better in testing. On a drive made or re-run since #299, no launcher
+runs it (`CHAT-3B-light` runs Qwen3 4B), so start it by hand with the command in HOW-TO-RUN-OFFLINE-AI section 4,
+with `Llama-3.2-3B-Instruct-Q4_K_M.gguf` as the model, and ask it to translate one sentence at a time.
+On an older drive, `CHAT-3B-light` still runs Llama 3.2 3B.
 
 Other widely spoken languages (for example Portuguese, German, Italian, Russian, Japanese,
 Korean, Indonesian) were not tested. Translate back to check. Less widely spoken languages

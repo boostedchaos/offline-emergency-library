@@ -44,7 +44,7 @@ When this skill is invoked, your job is simple:
 4. When it finishes, tell the user to open **`START-HERE.html`** in the destination.
 
 ## Notes for the assistant
-- The full library is **~85 GB** and can take hours depending on the connection. It is
+- The full library is **~87 GB** and can take hours depending on the connection. It is
   **resumable** — if interrupted, just run the same command again.
 - The script auto-resolves the **latest** versions (llama.cpp engine, Kiwix reader,
   GPT4All, and the ZIM archives) so it keeps working over time.
@@ -73,7 +73,7 @@ When this skill is invoked, your job is simple:
   guide and **Wikibooks** open textbooks (Kiwix ZIM, ~5.8 GB, CC BY-SA) in `Extra-Archives\`. Only
   add it if the user asks for travel guides or textbooks.
 - **The translator is opt-in.** `-Translate` / `--translate` adds a two-way offline text
-  translator (`AI-Offline\TRANSLATE.bat` / `translate.sh`; Qwen3 4B model, ~2.5 GB, Apache 2.0)
+  translator (`AI-Offline\TRANSLATE.bat` / `translate.sh`; the light chat's Qwen3 4B model, no extra download, Apache 2.0)
   that runs on the bundled AI engine. Only add it if the user asks for translation or for
   talking with people who speak another language.
 - **MedlinePlus health topics are opt-in.** `-MedlinePlus` / `--medlineplus` adds the public-domain

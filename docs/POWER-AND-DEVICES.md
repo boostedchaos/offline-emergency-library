@@ -44,14 +44,14 @@ Searching a local PDF or ZIM normally needs less sustained computation than
 generating AI text. The screen and the device's idle load still use energy.
 An 8B/7B model can keep the CPU/GPU busy; do not budget it as if it were reading.
 
-Prefer the **3B model** for brief questions; close the chat/server afterward.
+Prefer the **light model** (`CHAT-3B-light`) for brief questions; close the chat/server afterward.
 Use manuals directly for safety-critical decisions. Model size alone does not
 predict Wh per answer: hardware, response length and time taken also matter.
 Measure before depending on a runtime estimate.
 
 For a smaller initial download, use **`-Lite` / `--lite`**, paired with a small
-**`-Region` / `--region`** or **`-SkipMaps` / `--skip-maps`**. Lite keeps the 3B
-model but omits the larger models and several big archives. It reduces download
+**`-Region` / `--region`** or **`-SkipMaps` / `--skip-maps`**. Lite keeps the small
+chat model but omits the larger models and several big archives. It reduces download
 and storage work, **not** the power draw automatically. Maps still default to
 the whole US; lite does not remove files already present.
 

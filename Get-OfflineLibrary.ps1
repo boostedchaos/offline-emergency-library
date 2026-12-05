@@ -20,7 +20,7 @@ param(
                             #   -Region US_texas   -Region world   (see -ListRegions)
   [switch]$ListRegions,     # print available map regions (optionally filtered by -Filter) and exit
   [string]$Filter,          # substring filter used with -ListRegions
-  [switch]$Lite,            # quick start: 3B AI, medical/survival references and regional maps
+  [switch]$Lite,            # quick start: small 4B AI chat, medical/survival references and regional maps
   [switch]$SkipWikipedia,   # Wikipedia is the biggest (~49 GB ZIM); allow skipping
   [switch]$SkipMaps,        # OsmAnd maps (~17 GB for US); allow skipping
   [switch]$SkipModels,      # the large AI chat models (~9 GB)
@@ -29,7 +29,7 @@ param(
   [switch]$Kolibri,          # OPT-IN: add the Kolibri learning app (pick subjects/low-res in-app)
   [switch]$BrowserMaps,      # OPT-IN: street maps in any web browser (US states, ~16.5 GB for all of the US)
   [switch]$ExtraZims,        # OPT-IN: add Wikivoyage travel guide + Wikibooks textbooks (Kiwix ZIM, ~5.8 GB)
-  [switch]$Translate,        # OPT-IN: offline translator (Qwen3 4B model on the AI engine, ~2.5 GB)
+  [switch]$Translate,        # OPT-IN: offline translator (the light chat's Qwen3 4B model on the AI engine; no extra download)
   [switch]$MedlinePlus,      # OPT-IN: MedlinePlus plain-language health topics (public domain, ~30 MB)
   [switch]$NoAria,           # force curl even if aria2c is installed
   [string[]]$Only,           # add just these pieces to a finished drive (#74): translate, medlineplus, extra-zims,
@@ -208,7 +208,7 @@ if($ListRegions){
 # once; the guided install (#80) also runs it per preset.
 function Get-SpaceEstimate($mapGB){
   $est = [ordered]@{}
-  if(-not $Only){ $est['core (AI engine, 3B model, medical, survival, manuals, Kiwix, phone apps)'] = 6.3 }
+  if(-not $Only){ $est['core (AI engine, 4B chat and 3B reader models, medical, survival, manuals, Kiwix, phone apps)'] = 8.6 }
   if(-not $SkipModels){ $est['8B + 7B AI models'] = 8.9 }
   if((-not $Lite) -and (-not $Only)){ $est['GPT4All, iFixit, Appropedia'] = 4.5 }
   if(-not $SkipWikipedia){ $est['Wikipedia'] = 49.1 }
@@ -223,7 +223,8 @@ function Get-SpaceEstimate($mapGB){
   }
   if($Education){ $est['Khan Academy'] = 168 }
   if($ExtraZims){ $est['Wikivoyage + Wikibooks'] = 5.8 }
-  if($Translate){ $est['translator model'] = 2.3 }
+  if($Translate){ $est['translator (uses the light chat model)'] = 0 }
+  if($Translate -and $Only){ $est['4B model, if the drive does not have it yet'] = 2.3 }
   if($MedlinePlus){ $est['MedlinePlus health topics'] = 0.1 }
   $est
 }
@@ -447,7 +448,7 @@ function Fetch-Sized($url,$out,$bytes,[switch]$Soft){
 # Remote-Size); with no size known, see Fetch-Sized.
 function Fetch-Remote($url,$out){ Fetch-Sized $url $out (Remote-Size $url) }
 if($UseAria){ Log 'Downloader: aria2 (fast, multi-connection)' } else { Log "Downloader: curl (tip: install 'aria2' for much faster downloads)" }
-if($Lite -and -not $PSBoundParameters.ContainsKey('Selection') -and -not $Guided){ Log "Lite preset: 3B AI, medical/survival references and maps for '$Region' (unless skipped). Size depends on region; use -Region for a small area or -SkipMaps. Re-run without -Lite to add the full library." }
+if($Lite -and -not $PSBoundParameters.ContainsKey('Selection') -and -not $Guided){ Log "Lite preset: small 4B AI chat, medical/survival references and maps for '$Region' (unless skipped). Size depends on region; use -Region for a small area or -SkipMaps. Re-run without -Lite to add the full library." }
 if($SelList -and -not $Guided){ Log "Selection from ${Selection}: $SelList (same as: $SelSame)" }
 if($Guided){ Log "Guided install: $SelList (same as: $GuidedCmd)" }
 if($Only){ Log "Adding to the finished library: $($Only -join ', ') (nothing else is downloaded)" }
@@ -651,12 +652,15 @@ foreach($m in $models){
   if($SkipModels -and $m.big){ Log "model (skipped): $($m.n)"; continue }
   Log "model: $($m.n)"; Fetch-Remote $m.u (Join-Path $Root "AI-Offline\models\$($m.n)")
 }
-# Translator (opt-in): one small multilingual model run by the same engine, so no new runtime.
+# The light chat, the web UI and the translator all run Qwen3 4B (#299: fewer harmful answers than
+# Llama 3.2 3B in a blind test, evaluations/issue-299). A full run always gets it; -Only translate
+# gets it for a drive made before the switch. The translator adds only an interpreter prompt.
 $TrModel = 'Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf'
-if($Translate){
-  Log "model (translator): $TrModel"
+if((-not $Only) -or $Translate){
+  Log "model: $TrModel (light chat, web UI, translator)"
   Fetch-Remote "https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/main/$TrModel" (Join-Path $Root "AI-Offline\models\$TrModel")
-} else { Log '=== Translator not selected - add -Translate to include (~2.5 GB) ===' }
+}
+if(-not $Translate){ Log '=== Translator not selected - add -Translate to include (no extra download: it uses the light chat model) ===' }
 # Every model the installer can download, for the self-check (only files on the drive are checked).
 $GgufUrls = @($models | ForEach-Object { $_.u }) + "https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF/resolve/main/$TrModel"
 
@@ -1277,11 +1281,11 @@ $ao = Join-Path $Root 'AI-Offline'
 if(-not $Only){   # -Only writes just the launchers of the piece it adds (#74)
 WriteBat (Join-Path $ao 'CHAT-3B-light.bat') @"
 @echo off
-title Offline AI - Llama 3.2 3B (light)
+title Offline AI - Qwen3 4B (light)
 cd /d "%~dp0"
 echo Warning: this AI can give wrong or dangerous advice, for example on carbon monoxide, insulin or heat stroke.
 echo In an emergency, call your local emergency number. For anything safety-critical, follow the bundled manuals.
-"%~dp0engine\x64\llama-cli.exe" -m "%~dp0models\Llama-3.2-3B-Instruct-Q4_K_M.gguf" -c 4096
+"%~dp0engine\x64\llama-cli.exe" -m "%~dp0models\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" -c 4096
 pause
 "@
 if(-not $Lite -and -not $SkipModels){
@@ -1313,7 +1317,7 @@ cd /d "%~dp0"
 echo When it says "server listening", open a browser to http://127.0.0.1:8080
 echo Warning: this AI can give wrong or dangerous advice, for example on carbon monoxide, insulin or heat stroke.
 echo In an emergency, call your local emergency number. For anything safety-critical, follow the bundled manuals.
-"%~dp0engine\x64\llama-server.exe" -m "%~dp0models\Llama-3.2-3B-Instruct-Q4_K_M.gguf" -c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost
+"%~dp0engine\x64\llama-server.exe" -m "%~dp0models\Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" -c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost
 pause
 "@
 }
@@ -1347,12 +1351,12 @@ function WriteSh($name,$tool,$model,$gpu,$argv,$note){
   [System.IO.File]::WriteAllText((Join-Path $ao $name), $t, [System.Text.UTF8Encoding]::new($false))
 }
 if(-not $Only){
-WriteSh 'chat-3B-light.sh'   'llama-cli'    'Llama-3.2-3B-Instruct-Q4_K_M.gguf'      '0' '-c 4096' 'Offline AI - Llama 3.2 3B (light). Ctrl+C to quit.'
+WriteSh 'chat-3B-light.sh'   'llama-cli'    'Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf' '0' '-c 4096' 'Offline AI - Qwen3 4B (light). Ctrl+C to quit.'
 if(-not $Lite -and -not $SkipModels){
 WriteSh 'chat-8B-smart.sh'   'llama-cli'    'Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf' '0' '-c 4096' 'Offline AI - Llama 3.1 8B (smart). Ctrl+C to quit.'
 WriteSh 'chat-GPU-Qwen7B.sh' 'llama-cli'    'Qwen2.5-7B-Instruct-Q4_K_M.gguf'        '1' '-c 4096 -ngl 99' 'Offline AI - Qwen2.5 7B on the GPU (Metal on a Mac, Vulkan on Linux).'
 }
-WriteSh 'web-ui.sh'          'llama-server' 'Llama-3.2-3B-Instruct-Q4_K_M.gguf'      '0' '-c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost' "Open http://127.0.0.1:8080 when it says 'server is listening'."
+WriteSh 'web-ui.sh'          'llama-server' 'Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf' '0' '-c 4096 --host 127.0.0.1 --port 8080 --cors-origins localhost' "Open http://127.0.0.1:8080 when it says 'server is listening'."
 }
 if($Translate){
 # Same text as get-offline-library.sh. No batch special characters in the prompt or notes.

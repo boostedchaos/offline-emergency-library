@@ -61,7 +61,7 @@ are opt-in).
 
 | Launcher (Windows / macOS-Linux) | What it does | On a full drive? |
 |---|---|---|
-| `AI-Offline\CHAT-3B-light.bat` / `chat-3B-light.sh` | Offline AI chat, small **3B** model — ~4 GB RAM, no graphics card needed; best on a weak PC | always |
+| `AI-Offline\CHAT-3B-light.bat` / `chat-3B-light.sh` | Offline AI chat, small **4B** model (Qwen3 4B) — ~6 GB RAM, no graphics card needed; best on a weak PC | always |
 | `AI-Offline\CHAT-8B-smart.bat` / `chat-8B-smart.sh` | Offline AI chat, larger **8B** model — ~8 GB RAM, smarter answers | full install |
 | `AI-Offline\CHAT-GPU-Qwen7B.bat` / `chat-GPU-Qwen7B.sh` | Offline AI chat on a **GPU** (Qwen 7B, ~6 GB VRAM) for a big speed-up | full install |
 | `AI-Offline\WEB-UI.bat` / `web-ui.sh` | Offline AI in your **browser** — starts a local server, then open `http://127.0.0.1:8080` | always |
