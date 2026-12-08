@@ -2,4 +2,4 @@
   "with ice or water", and the Ask the manuals reader can repeat it. The manuals guide now
   says not to put ice on a burn and to use cool water, as *Where There Is No Doctor* and the
   2025 casualty care guide say. Part of #320.
-  _[@boostedchaos](https://github.com/boostedchaos) - PR #TBD._
+  _[@boostedchaos](https://github.com/boostedchaos) - PR #321._
