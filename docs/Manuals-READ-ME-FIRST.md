@@ -25,6 +25,16 @@ Practical manuals for survival, repair, and self-sufficiency. **Two kinds of fil
 
 ---
 
+## A note on burns
+
+*FM 21-76 Survival* and *FM 3-05.70 Survival* (in `ArmyFieldManuals\`) say to "cool the
+burning skin with ice or water". **Do not put ice on a burn.** Cool it with cool water
+instead, as *Where There Is No Doctor* (page 96) and *A Practical Guide to Prolonged
+Casualty Care* (2025, chapter 14) say. Both are in `Medical\Manuals-PDF\`. The **Ask the
+manuals** reader searches these Army manuals too, so its answer can repeat the ice advice.
+
+---
+
 ## A note on plumbing / electrical / auto "code books"
 
 Modern code books (NEC, UPC) and brand auto manuals (Haynes/Chilton) are **copyrighted**
