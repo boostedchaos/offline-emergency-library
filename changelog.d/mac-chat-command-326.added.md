@@ -3,4 +3,4 @@
   that runs it in a Terminal window and keeps the window open, so an error can be read. Both
   installers write them, so a drive built on any computer has them. Reported by
   [@friedyoda](https://github.com/friedyoda). Part of #326.
-  _[@boostedchaos](https://github.com/boostedchaos) - PR #TBD._
+  _[@boostedchaos](https://github.com/boostedchaos) - PR #328._
