@@ -89,6 +89,11 @@ for skip in 0 1; do
   for b in "$sh_out"/*.bat; do [ -e "$b" ] && [ "$(grep -cE $'[^\r]$|^$' "$b")" != 0 ] && { echo "FAIL: $(basename "$b") has a line without CRLF"; fail=1; }; done
   for s in "$sh_out"/*.sh "$sh_out"/*.command; do [ -e "$s" ] && grep -q $'\r' "$s" && { echo "FAIL: $(basename "$s") has CR line ends"; fail=1; }; done
   for p in "$sh_out"/*.ps1; do [ -e "$p" ] && [ "$(grep -cE $'[^\r]$|^$' "$p")" != 0 ] && { echo "FAIL: $(basename "$p") has a line without CRLF"; fail=1; }; done
+  # Every .sh launcher has a .command beside it that runs it, for a double-click on a Mac (#326).
+  for s in "$sh_out"/*.sh; do
+    c="${s%.sh}.command"
+    { [ -x "$c" ] && grep -qxF "bash ./$(basename "$s")" "$c"; } || { echo "FAIL: $(basename "$s") has no working .command beside it"; fail=1; }
+  done
   if [ "$translate" = 0 ] && find "$sh_out" -iname '*translat*' | grep -q .; then echo "FAIL: translator must remain opt-in"; fail=1; fi
 done
 done

@@ -18,7 +18,7 @@ This drive is a self-contained **offline survival library + AI**. Everything wor
 > first-aid steps), read the manual itself and follow it.
 
 > **Windows vs macOS/Linux:** launchers are `.bat` files on Windows and `.sh` files on
-> macOS/Linux (run them from a terminal). The content, PDFs, HTML guides, and phone apps
+> macOS/Linux (run them from a terminal, or double-click the `.command` ones on a Mac). The content, PDFs, HTML guides, and phone apps
 > are identical on every platform.
 
 > **Three ways to read and use things on this drive:**
@@ -74,8 +74,8 @@ are opt-in).
 
 > **Windows vs macOS/Linux:** the chat / Web-UI / translator launchers, `OPEN-MAPS` and
 > `CHECK-DRIVE` ship in **both** forms on every drive — `.bat` on Windows and `.sh` on
-> macOS/Linux (run them from a terminal); macOS also gets `CHECK-DRIVE.command` for a
-> double-click. **`VIEW-MAPS-OFFLINE` and `VIEW-MAPS-ON-PC` are the exceptions:** they are
+> macOS/Linux (run them from a terminal). On a Mac, double-click the `.command` file instead:
+> the chat, Web-UI and translator launchers and `CHECK-DRIVE` each have one. **`VIEW-MAPS-OFFLINE` and `VIEW-MAPS-ON-PC` are the exceptions:** they are
 > written in just one form, matching the OS that built the drive - `.bat` on a Windows-built
 > drive, `.sh` on a macOS/Linux-built one. The GPU chat launcher uses Metal on a Mac and Vulkan on Linux.
 

@@ -1266,6 +1266,13 @@ fi
 # the same files. Each .sh picks the engine folder for the computer it runs on.
 log "=== Writing launchers (.sh + .bat) ==="
 AO="$ROOT/AI-Offline"
+# macOS opens a .sh in a text editor on a double-click, so each one gets a .command that runs it
+# and keeps the window open, errors included (#326).
+make_command(){ # file.sh
+printf '%s\n' '#!/usr/bin/env bash' 'cd "$(dirname "$0")" || exit 1' "bash ./$1" 'RC=$?' \
+  'read -r -p "Press Return to close this window. "' 'exit "$RC"' > "$AO/${1%.sh}.command"
+chmod +x "$AO/${1%.sh}.command" 2>/dev/null
+}
 make_sh(){ # file  tool  model  gpu(0/1)  args  note
 cat > "$AO/$1" <<'EOS'
 #!/usr/bin/env bash
@@ -1290,6 +1297,7 @@ exec "$BIN" -m "$DIR/models/__MODEL__" __ARGS__
 EOS
 sed -i.bak -e "s|__TOOL__|$2|" -e "s|__MODEL__|$3|" -e "s|__GPU__|$4|" -e "s|__ARGS__|$5|" -e "s|__NOTE__|$6|" "$AO/$1" && rm -f "$AO/$1.bak"
 chmod +x "$AO/$1" 2>/dev/null
+make_command "$1"
 }
 if [ -z "${ONLY:-}" ]; then   # --only writes just the launchers of the piece it adds (#74)
 make_sh "chat-3B-light.sh"   llama-cli    "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf" 0 "-c 4096" "Offline AI - Qwen3 4B (light). Ctrl+C to quit."
@@ -1391,15 +1399,7 @@ exit "$RC"
 EOS
 sed -i.bak "s|__MODEL__|$TR_MODEL|g" "$AO/translate-browser.sh" && rm -f "$AO/translate-browser.sh.bak"
 chmod +x "$AO/translate-browser.sh" 2>/dev/null
-cat > "$AO/translate-browser.command" <<'EOS'
-#!/usr/bin/env bash
-cd "$(dirname "$0")" || exit 1
-bash ./translate-browser.sh
-RC=$?
-read -r -p "Press Return to close this window. "
-exit "$RC"
-EOS
-chmod +x "$AO/translate-browser.command" 2>/dev/null
+make_command translate-browser.sh
 cat <<'EOS' | sed 's/$/\r/' > "$AO/TRANSLATE-BROWSER.bat"
 @echo off
 setlocal

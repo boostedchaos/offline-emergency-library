@@ -38,6 +38,7 @@ still have internet).</p>
 ├─ CHAT-GPU-Qwen7B.bat   &lt;- Double-click to chat (GPU-accelerated, ~6GB GPU)
 ├─ WEB-UI.bat            &lt;- Chat in your web browser instead of a black window
 ├─ chat-*.sh, web-ui.sh  &lt;- The same launchers for macOS / Linux
+├─ chat-*.command, web-ui.command  &lt;- Double-click these on a Mac
 ├─ engine\               &lt;- The program that runs the AI (llama.cpp)
 │   ├─ x64\              &lt;- CPU engine for normal Intel/AMD computers
 │   ├─ arm64\           &lt;- CPU engine for ARM computers (Snapdragon / Surface Pro X)
@@ -81,14 +82,16 @@ This works offline too — it's a local page served by your own computer.</p>
 <hr />
 <h2>2b. On macOS / Linux</h2>
 <p>On a Mac or Linux computer, use the <strong><code>.sh</code></strong> launchers (every drive has them). Each one
-picks the engine for the computer it runs on.
-Open a terminal in the <code>AI-Offline</code> folder and run:</p>
+picks the engine for the computer it runs on.</p>
+<p><strong>On a Mac, double-click</strong> the <code>.command</code> file with the same name, for example
+<code>chat-3B-light.command</code> or <code>web-ui.command</code>. It runs the <code>.sh</code> file in a Terminal window.</p>
+<p>On Linux, or if you prefer typing, open a terminal in the <code>AI-Offline</code> folder and run:</p>
 <pre><code>./chat-3B-light.sh        # fast, light model
 ./chat-8B-smart.sh        # smarter model
 ./web-ui.sh               # browser chat at http://127.0.0.1:8080
 ./chat-GPU-Qwen7B.sh      # GPU: Vulkan on Linux, Metal on a Mac
 </code></pre>
-<p>(If a script isn't executable: <code>chmod +x *.sh</code> first.) On macOS the AI automatically uses
+<p>(If a script isn't executable: <code>chmod +x *.sh *.command</code> first.) On macOS the AI automatically uses
 the Mac's GPU (Metal) — no separate GPU launcher needed.</p>
 <hr />
 <h2>3. Which model should I use?</h2>
