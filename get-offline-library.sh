@@ -401,7 +401,13 @@ DL_TTY=0; [ -t 1 ] && DL_TTY=1
 # it logs the same line as PowerShell's Fetch -Soft and returns 1, so the caller can skip it (#304).
 # Ctrl+C still stops the run.
 fetch(){ # url out [soft]
-  if [ "$USE_ARIA" = 1 ]; then
+  local aria="$USE_ARIA"
+  # OsmAnd's map address answers 429 to aria2 itself, even with one connection: use curl (#326).
+  # A part-done aria2 file from an older run has gaps that 'curl -C -' would keep: start it over.
+  case "$1" in https://download.osmand.net/download.php*)
+    aria=0; if [ -e "$2.aria2" ]; then rm -f "$2" "$2.aria2"; fi ;;
+  esac
+  if [ "$aria" = 1 ]; then
     # --summary-interval=0 always: any other value prints a 5-line block that scrolls the
     # screen, while the one-line live readout needs no flag. With no terminal, also turn the
     # readout (about a line a second) and the results table off; errors still print (#34).

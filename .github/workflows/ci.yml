@@ -42,6 +42,8 @@ jobs:
         run: bash .github/scripts/check-zim-editions.sh
       - name: Changed PDF or model is fetched whole, not resumed (#274)
         run: bash .github/scripts/check-changed-source.sh
+      - name: OsmAnd maps skip aria2, which the map server refuses (#326)
+        run: bash .github/scripts/check-osmand-curl.sh
       - name: README.html index links survive odd file names (#278)
         run: bash .github/scripts/check-readme-index.sh
       - name: Launchers tell a failed self-check from a failed install (#271)

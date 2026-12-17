@@ -343,7 +343,14 @@ $DlTty = -not [Console]::IsOutputRedirected
 # Fetch url out [-Soft]: with -Soft (an optional download) a failed download throws instead of
 # ending the run, so the caller's try/catch can skip it (#272). Ctrl+C (aria2 exit 7) still stops.
 function Fetch($url,$out,[switch]$Soft){
-  if($UseAria){
+  $aria = $UseAria
+  # OsmAnd's map address answers 429 to aria2 itself, even with one connection: use curl (#326).
+  # A part-done aria2 file from an older run has gaps that 'curl -C -' would keep: start it over.
+  if("$url" -like 'https://download.osmand.net/download.php*'){
+    $aria = $false
+    if(Test-Path -LiteralPath "$out.aria2"){ Remove-Item -LiteralPath $out, "$out.aria2" -Force -ErrorAction SilentlyContinue }
+  }
+  if($aria){
     # --summary-interval=0 always: any other value prints a 5-line block that scrolls the screen,
     # while the one-line live readout needs no flag. With no console, also turn the readout (about a
     # line a second) and the results table off; errors still print (#34).
