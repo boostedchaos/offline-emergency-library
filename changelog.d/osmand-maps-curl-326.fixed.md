@@ -4,4 +4,4 @@
   the drive, every re-run stopped there with `ERROR: download stopped`. Both installers now fetch
   maps with curl from the start and begin a part-done aria2 map again. Everything else still uses
   aria2. Reported by [@friedyoda](https://github.com/friedyoda). Part of #326.
-  _[@boostedchaos](https://github.com/boostedchaos) - PR #TBD._
+  _[@boostedchaos](https://github.com/boostedchaos) - PR #327._
