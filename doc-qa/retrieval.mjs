@@ -7,20 +7,22 @@ export const words = text => (text.toLowerCase().match(/[a-z]{3,}/g) ?? [])
 export function sourcePassages({ pdf, text, mode }) {
   const passages = [];
   for (const [pageIndex, pageText] of text.replace(/^(#SOURCE [^\n]*\n)+/, "").split("\f").entries()) {
-    for (let start = 0; start < pageText.length; start += 900) {
-      const raw = pageText.slice(start, start + 1200);
+    const indexOnly = mode === "pages" && pageText.startsWith("#INDEX ");
+    for (let start = 0; start < pageText.length; start += indexOnly ? pageText.length : 900) {
+      const raw = indexOnly ? pageText.slice(7) : pageText.slice(start, start + 1200);
       const excerpt = raw.replace(/\s+/g, " ").trim();
       if (!excerpt) continue;
       const tokens = words(excerpt);
       const counts = new Map();
       for (const token of tokens) counts.set(token, (counts.get(token) ?? 0) + 1);
       // Short standalone topic headings distinguish general care from incidental mentions.
-      const headings = raw.split("\n").map(line => line.trim()).filter(line =>
+      const headings = indexOnly ? [] : raw.split("\n").map(line => line.trim()).filter(line =>
         /^[A-Za-z][A-Za-z -]*$/.test(line) && words(line).length <= 3);
       // Contents and indexes have repeated trailing page references, unlike prose.
       const references = raw.split("\n").filter(line => /\S\s+(?:\d+-)?\d+\s*$/.test(line)).length;
       passages.push({
-        pdf, page: mode === "pages" ? pageIndex + 1 : 0, text: excerpt,
+        pdf, page: mode === "pages" ? pageIndex + 1 : 0, indexOnly,
+        text: indexOnly ? "Read the original PDF. Machine extraction could change numbers or word order." : excerpt,
         counts, length: tokens.length, headings: headings.map(words), contents: references >= 4
       });
     }
@@ -47,8 +49,10 @@ export function selectPassages(passages, query) {
   }).filter(p => p.score > 0).sort((a, b) => b.score - a.score);
   const selected = [];
   for (const { passage } of ranked) {
+    // If the best match requires the PDF, show page links without asking AI about weaker matches.
+    if (passage.indexOnly !== ranked[0].passage.indexOnly) continue;
     // Overlapping chunks must not spend the small model's context twice.
-    if (selected.some(p => p.pdf === passage.pdf && p.text.includes(passage.text.slice(0, 250)))) continue;
+    if (!passage.indexOnly && selected.some(p => p.pdf === passage.pdf && p.text.includes(passage.text.slice(0, 250)))) continue;
     selected.push(passage);
     if (selected.length === 3) break;
   }

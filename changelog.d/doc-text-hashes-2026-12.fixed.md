@@ -1,4 +1,5 @@
-- **The map reading and field hygiene manuals are searchable in the manual Q&A again.** On
-  2026-12-24 archive.org rebuilt the text of FM 3-25.26 and FM 21-10, so new installs left both
-  out with a warning. The PDFs did not change. The expected text hashes now match the new text.
+- **Manual search finds Map Reading, First Aid, Welding and Water Supply again.**
+  Rebuilt Archive text had stopped matching the installer checks. Welding, Water Supply
+  and hard-to-extract First Aid pages now open at the original PDF page for reading.
+  The AI skips those pages because the scans can mix up columns or misread measurements.
   _[@boostedchaos](https://github.com/boostedchaos) - PR #331._

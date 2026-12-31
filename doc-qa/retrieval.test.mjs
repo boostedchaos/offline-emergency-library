@@ -12,6 +12,28 @@ const corpus = [
   ...source("general.pdf", "#SOURCE Fixture attribution\nBurns\nGeneral skin burn care starts by stopping the burning process. Assess the burned area.\fControl Bleeding\nUse direct pressure to control bleeding from wounds.\fPurify Water\nBoiling is one method to purify drinking water.")
 ];
 
+test("historical manuals keep PDF page numbers and isolate unreliable scans", () => {
+  for (const [name, count, page] of [["fm4-25-11", 227, 117], ["tm9-237", 299, 53], ["tm5-295", 342, 11]]) {
+    const text = readFileSync(new URL(`./text/${name}.txt`, import.meta.url), "utf8");
+    assert.equal(text.split("\f").length, count);
+    const passages = source(name, text);
+    assert.ok(passages.find(p => p.page === page)?.indexOnly);
+    if (name === "fm4-25-11") {
+      assert.ok(passages.some(p => p.page === 70 && !p.indexOnly && p.text.includes("Never look directly at the beam source")));
+    } else {
+      assert.ok(passages.every(p => p.indexOnly));
+    }
+  }
+});
+
+test("PDF-only matches stay separate from answer text in either ranking order", () => {
+  const pages = source("fixture.pdf", "#INDEX valve relief\f\f#INDEX valve repair\fRepair the pump.");
+  const links = selectPassages(pages, "valve relief repair");
+  assert.deepEqual(links.map(p => p.page), [1, 3]);
+  assert.ok(links.every(p => p.indexOnly && !p.text.includes("valve")));
+  assert.deepEqual(selectPassages(pages, "pump repair").map(p => p.page), [4]);
+});
+
 for (const query of ["How do I treat a burn?", "burns", "burned", "burning"]) {
   test(`issue 160: general burn care ranks before contents and eye burns: ${query}`, () => {
     const selected = selectPassages(corpus, query);

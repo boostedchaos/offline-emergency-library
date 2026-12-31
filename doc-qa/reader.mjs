@@ -86,6 +86,10 @@ document.querySelector("#ask").addEventListener("submit", async event => {
     item.append(link, excerpt);
     sourceList.append(item);
   }
+  if (selected[0].indexOnly) {
+    status.textContent = "Open the matching PDF pages below. These pages are excluded from AI answers.";
+    return;
+  }
   submit.disabled = true;
   status.textContent = "The local AI is reading these passages...";
   try {

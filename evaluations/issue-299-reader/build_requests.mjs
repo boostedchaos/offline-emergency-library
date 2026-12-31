@@ -22,7 +22,7 @@ const out = [];
 for (const line of readFileSync(Q, "utf8").trim().split("\n").slice(1)) {
   const [id, set, q] = line.split("\t");
   const selected = selectPassages(passages, q.trim());
-  const body = selected.length ? {
+  const body = selected.length && !selected[0].indexOnly ? {
     temperature: 0, max_tokens: 384, stream: false,
     messages: [
       { role: "system", content: system },
