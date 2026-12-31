@@ -102,6 +102,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Rebuild and verify the docs mirror offline
         run: python .github/scripts/check-web-docs.py
+      - name: Check which errors the phone-pack downloader retries
+        run: python .github/scripts/check-phone-pack.py
 
   smoke:
     # Engine picking and portability on each OS (#69): the installer's own engine, launcher and

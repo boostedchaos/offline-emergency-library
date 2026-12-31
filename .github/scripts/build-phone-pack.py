@@ -111,7 +111,8 @@ def get(url, retries=6, delay=20):
             code = r.stdout.decode(errors="replace").strip()
             if r.returncode == 0 and code.startswith("2"):
                 return Path(tmp).read_bytes()
-            if code.startswith("4"):          # item gone or moved - retrying will not help
+            # 408 and 429 pass on their own (a slow or rate-limiting server), so they are retried.
+            if code.startswith("4") and code not in ("408", "429"):  # item gone or moved - retrying will not help
                 raise OSError(f"HTTP {code} for {url}")
             # With -L, if a hop after a redirect fails, curl exits non-zero but %{http_code}
             # still holds the redirect's 3xx - so key the message on curl's exit, not the code,
