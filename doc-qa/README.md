@@ -69,6 +69,11 @@ This is developer tooling, not an end-user dependency. Inspect extraction
 warnings, compare the quoted passages with the actual PDF pages, and update the
 manifest's text hashes. A successful exit alone does not prove extraction quality.
 
+FM 21-10 is the exception: `text/fm21-10.txt` is its Archive.org OCR text with
+garbled fractions corrected by hand against the PDF pages (including Table 3-1),
+because the OCR and the PDF text layer both misread values such as 1 1/4. It stays
+in `excerpts` mode and has no form-feed page breaks.
+
 ## Attribution and licenses
 
 The Army manuals are US government works (public domain), except two: *FM 3-05.70*

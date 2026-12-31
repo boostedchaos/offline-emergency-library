@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { sourcePassages, selectPassages } from "./retrieval.mjs";
 
@@ -55,4 +56,29 @@ test("multi-term questions prefer specific instructions over an introductory hea
     ...source("procedure.pdf", "Direct Pressure\nControl external bleeding with direct pressure over the wound. Keep pressure firm to control bleeding. If bleeding continues, maintain pressure.")
   ];
   assert.equal(selectPassages(passages, "How do I control bleeding?")[0].pdf, "procedure.pdf");
+});
+test("issue 332: bundled FM 21-10 text has readable fractions and the hourly water limit", () => {
+  const text = readFileSync(new URL("./text/fm21-10.txt", import.meta.url), "utf8");
+  const flat = text.replace(/\s+/g, " ");
+  for (const phrase of [
+    "drink from 1/2 to 1 1/4 quarts of water per hour",
+    "DO NOT EXCEED 1 1/4 QUARTS PER HOUR",
+    "will vary ± 1/4 quart/hour",
+    "Hourly fluid intake should not exceed 1 1/4 quarts"
+  ]) assert.ok(flat.includes(phrase), `missing corrected passage: ${phrase}`);
+  // Table 3-1, heat categories 1 and 2, easy work water intake (qt/hr); OCR had 'h and y2.
+  assert.ok(text.includes("78-81 .9 \n\nNL \n\n1/2 \n\nNL \n\n3/4 \n\n40/20 \n\n3/4 \n"));
+  assert.ok(text.includes("82-84.9 \n\nNL \n\n1/2 \n\n50/10 \n\n3/4 \n\n30/30 \n\n1 \n"));
+  for (const garbled of ["from lh to", "1 lU", "± 'U", "VU quarts", "11/4"])
+    assert.ok(!flat.includes(garbled), `garbled fraction remains: ${garbled}`);
+  assert.doesNotMatch(text, /\n'h \n|\ny2 \n/);
+});
+test("issue 332: FM 21-10 row points to the bundled text and hash", () => {
+  const row = readFileSync(new URL("./sources.tsv", import.meta.url), "utf8")
+    .split("\n").find(line => line.startsWith("Manuals/ArmyFieldManuals/FM 21-10 Field Hygiene and Sanitation.pdf\t"));
+  assert.ok(row, "FM 21-10 row missing from sources.tsv");
+  const [, , , url, hash] = row.split("\t");
+  assert.equal(url, "text/fm21-10.txt");
+  const bytes = readFileSync(new URL(`./${url}`, import.meta.url));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), hash);
 });
