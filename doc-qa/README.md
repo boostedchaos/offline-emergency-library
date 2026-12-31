@@ -59,6 +59,9 @@ choices differ, fix that selection before registering the source.
 FM 4-25.11 uses its PDF text for pages 10–213 when reading order and layout
 extraction agree after removing whitespace. Table pages and pages where the
 orders differ use search terms only. Front and back matter are skipped.
+FM 5-428 follows the same rule for pages 8–314. Its formulas are pictures that no text
+extraction contains, so a page with more pictures than figure captions also uses
+search terms only.
 TM 9-237 and TM 5-295 use only search terms from Archive DjVu XML. The welding
 scan misreads a fraction on PDF page 53 and the water scan loses one on page 11.
 These are historical editions. Agreement between extractions cannot verify advice.
@@ -70,10 +73,11 @@ only passages with readable text are selected.
 
 To rebuild, put these Archive downloads in one directory and run
 `python3 doc-qa/build-manual-index.py PATH_TO_INPUTS` with Python 3.9+ and
-Poppler pdftotext (reviewed with 26.12.0). Compare the printed SHA-256 hashes
+Poppler pdftotext and pdfimages (reviewed with 26.12.0). Compare the printed SHA-256 hashes
 with the manifest. Review any difference before changing a pin.
 
 - [aid.pdf](https://archive.org/download/UsArmyFirstAidManualFm4-25.11/UsArmyFirstAidManual.pdf)
+- [concrete.pdf](https://archive.org/download/armyfm5428concreteandmasonry/Army-fm5-428-Concrete-and-Masonry.pdf)
 - [weld.xml](https://archive.org/download/TM9-237/TM9-237_djvu.xml)
 - [water.xml](https://archive.org/download/TM5-295/TM5-295_djvu.xml)
 

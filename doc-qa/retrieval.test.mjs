@@ -14,13 +14,15 @@ const corpus = [
 ];
 
 test("historical manuals keep PDF page numbers and isolate unreliable scans", () => {
-  for (const [name, count, page] of [["fm4-25-11", 227, 117], ["tm9-237", 299, 53], ["tm5-295", 342, 11]]) {
+  for (const [name, count, page] of [["fm4-25-11", 227, 117], ["tm9-237", 299, 53], ["tm5-295", 342, 11], ["fm5-428", 323, 69]]) {
     const text = readFileSync(new URL(`./text/${name}.txt`, import.meta.url), "utf8");
     assert.equal(text.split("\f").length, count);
     const passages = source(name, text);
     assert.ok(passages.find(p => p.page === page)?.indexOnly);
     if (name === "fm4-25-11") {
       assert.ok(passages.some(p => p.page === 70 && !p.indexOnly && p.text.includes("Never look directly at the beam source")));
+    } else if (name === "fm5-428") {
+      assert.ok(passages.some(p => p.page === 9 && !p.indexOnly && p.text.includes("more than 1/4 inch")));
     } else {
       assert.ok(passages.every(p => p.indexOnly));
     }
